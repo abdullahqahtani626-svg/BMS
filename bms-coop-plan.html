@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMS Co-op Training Plan | 6-Week Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0b1220;
+    --navy-900:#0f172a;
+    --navy-800:#16223b;
+    --navy-700:#1e2b48;
+    --slate-600:#475569;
+    --slate-500:#64748b;
+    --slate-300:#cbd5e1;
+    --slate-200:#e2e8f0;
+    --slate-100:#f1f5f9;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --teal-600:#0d9488;
+    --teal-500:#14b8a6;
+    --teal-100:#ccfbf1;
+    --blue-600:#2563eb;
+    --blue-500:#3b82f6;
+    --blue-100:#dbeafe;
+    --amber-600:#d97706;
+    --amber-100:#fef3c7;
+    --red-600:#dc2626;
+    --red-100:#fee2e2;
+    --green-600:#16a34a;
+    --green-100:#dcfce7;
+    --radius-md:10px;
+    --radius-lg:16px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,0.06), 0 1px 1px rgba(15,23,42,0.04);
+    --shadow-md:0 8px 24px -8px rgba(15,23,42,0.18);
+    --font-head:'Manrope', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--navy-900);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--font-head); margin:0; color:var(--navy-900); letter-spacing:-0.01em;}
+  p{margin:0;}
+  button{font-family:inherit; cursor:pointer;}
+  ul{margin:0; padding:0;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 15% -10%, rgba(20,184,166,0.35), transparent 60%),
+      radial-gradient(900px 400px at 90% 0%, rgba(59,130,246,0.30), transparent 55%),
+      linear-gradient(160deg, var(--navy-950), var(--navy-900) 55%, var(--navy-800));
+    color:#fff;
+    padding:56px 0 40px;
+  }
+  .hero-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    color:var(--teal-100);
+    font-size:12.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{font-size:34px; font-weight:800; color:#fff; max-width:820px;}
+  .hero p.sub{
+    margin-top:14px; max-width:760px; color:#cbd5e1; font-size:15.5px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;
+  }
+  .hero-chip{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.14);
+    color:#e2e8f0;
+    font-size:13px; font-weight:600;
+    padding:8px 14px; border-radius:10px;
+  }
+
+  /* ---------- STUDENT / PROGRESS BAR ---------- */
+  .control-panel{
+    background:var(--card);
+    border:1px solid var(--slate-200);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+    margin-top:-34px;
+    padding:22px 24px;
+    display:flex; flex-wrap:wrap; align-items:flex-end; gap:20px; justify-content:space-between;
+    position:relative; z-index:2;
+  }
+  .student-field label{
+    display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--slate-500); margin-bottom:8px;
+  }
+  .student-input-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .student-input-row input{
+    padding:10px 14px; border-radius:9px; border:1.5px solid var(--slate-200);
+    font-size:14px; min-width:230px; font-family:inherit; background:var(--slate-100);
+    transition:border-color .15s;
+  }
+  .student-input-row input:focus{outline:none; border-color:var(--teal-500); background:#fff;}
+  .btn{
+    border:none; border-radius:9px; padding:10px 18px; font-weight:700; font-size:14px;
+    transition:transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:linear-gradient(180deg, var(--teal-500), var(--teal-600)); color:#fff; box-shadow:0 6px 16px -6px rgba(13,148,136,0.55);}
+  .btn-primary:hover{box-shadow:0 8px 20px -6px rgba(13,148,136,0.65);}
+  .btn-outline{background:#fff; color:var(--navy-900); border:1.5px solid var(--slate-200);}
+  .btn-outline:hover{border-color:var(--slate-300);}
+  .btn-dark{background:var(--navy-900); color:#fff;}
+  .btn:disabled{opacity:0.45; cursor:not-allowed; box-shadow:none;}
+
+  .progress-block{flex:1; min-width:260px;}
+  .progress-labels{display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; color:var(--slate-600); font-weight:600;}
+  .progress-track{
+    height:12px; border-radius:999px; background:var(--slate-200); overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg, var(--teal-500), var(--blue-500));
+    transition:width .4s ease;
+    width:0%;
+  }
+  .current-student-badge{
+    font-size:12.5px; font-weight:700; color:var(--teal-600); background:var(--teal-100);
+    padding:5px 12px; border-radius:999px; display:none; align-items:center; gap:6px;
+  }
+  .current-student-badge.show{display:inline-flex;}
+
+  /* ---------- WEEK NAV ---------- */
+  .week-nav-wrap{margin-top:26px;}
+  .week-nav{
+    display:flex; gap:8px; flex-wrap:wrap; padding:6px;
+    background:#fff; border:1px solid var(--slate-200); border-radius:14px;
+    box-shadow:var(--shadow-sm);
+  }
+  .week-tab{
+    flex:1; min-width:110px; background:transparent; border-radius:10px; padding:12px 10px;
+    text-align:center; border:1.5px solid transparent; color:var(--slate-600); font-weight:700; font-size:13.5px;
+    position:relative;
+  }
+  .week-tab .wt-num{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; opacity:0.65; margin-bottom:2px;}
+  .week-tab.active{background:var(--navy-900); color:#fff;}
+  .week-tab:not(.active):hover{background:var(--slate-100);}
+  .week-tab .wt-check{color:var(--teal-500); margin-left:4px;}
+  .week-tab.report-tab{background:linear-gradient(180deg, var(--amber-600), #b45309); color:#fff; flex:1.3;}
+  .week-tab.report-tab.locked{background:var(--slate-100); color:var(--slate-500); cursor:not-allowed;}
+  .week-tab.report-tab.active{background:linear-gradient(180deg,#f59e0b,#b45309);}
+
+  /* ---------- MAIN CONTENT ---------- */
+  main.content-area{padding:34px 0 80px;}
+  .week-panel{
+    background:var(--card); border:1px solid var(--slate-200); border-radius:var(--radius-lg);
+    padding:30px 30px 26px; box-shadow:var(--shadow-sm);
+  }
+  .week-panel-head{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:6px;}
+  .week-eyebrow{color:var(--teal-600); font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+  .week-title{font-size:23px; font-weight:800;}
+  .week-goal{color:var(--slate-600); margin-top:10px; font-size:14.5px; max-width:820px;}
+  .week-progress-pill{
+    background:var(--slate-100); border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; color:var(--navy-900); height:fit-content;
+  }
+
+  /* Accordion */
+  .day-list{margin-top:22px; display:flex; flex-direction:column; gap:12px;}
+  .day-item{border:1.5px solid var(--slate-200); border-radius:var(--radius-md); overflow:hidden; background:#fff;}
+  .day-item.completed{border-color:var(--teal-500);}
+  .day-header{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:16px 18px; background:var(--slate-100); border:none; text-align:left;
+  }
+  .day-item.completed .day-header{background:var(--teal-100);}
+  .day-header-left{display:flex; align-items:center; gap:12px;}
+  .day-badge{
+    width:34px; height:34px; border-radius:9px; background:var(--navy-900); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13.5px; flex-shrink:0;
+  }
+  .day-item.completed .day-badge{background:var(--teal-600);}
+  .day-title-text{font-weight:700; font-size:15px; color:var(--navy-900);}
+  .day-subtle{font-size:12px; color:var(--slate-500); font-weight:500; margin-top:2px;}
+  .day-status{font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;}
+  .day-status.pending{background:var(--slate-200); color:var(--slate-600);}
+  .day-status.done{background:var(--green-100); color:var(--green-600);}
+  .chevron{transition:transform .2s ease; color:var(--slate-500); flex-shrink:0;}
+  .day-item.open .chevron{transform:rotate(180deg);}
+  .day-body{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .day-body-inner{padding:20px 20px 24px;}
+
+  .goal-list{list-style:none; margin:0 0 18px; padding:0;}
+  .goal-list li{
+    position:relative; padding:8px 0 8px 24px; font-size:14px; color:var(--navy-900); border-bottom:1px dashed var(--slate-200);
+  }
+  .goal-list li:last-child{border-bottom:none;}
+  .goal-list li::before{content:"›"; position:absolute; left:2px; top:7px; color:var(--teal-600); font-weight:800; font-size:16px;}
+
+  .code-block{
+    background:var(--navy-950); color:#e2e8f0; border-radius:10px; padding:16px 18px; overflow-x:auto;
+    font-family:var(--font-mono); font-size:12.8px; line-height:1.65; margin:0 0 20px;
+    border:1px solid var(--navy-700);
+  }
+  .code-lang{
+    display:inline-block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--teal-500); margin-bottom:8px;
+  }
+
+  /* Quiz */
+  .quiz-box{background:var(--slate-100); border-radius:12px; padding:18px 20px; margin-top:8px;}
+  .quiz-title{font-weight:800; font-size:13.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy-900); margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .q-block{background:#fff; border:1.5px solid var(--slate-200); border-radius:10px; padding:14px 16px; margin-bottom:12px;}
+  .q-text{font-weight:700; font-size:13.8px; margin-bottom:10px; color:var(--navy-900);}
+  .q-options{display:flex; flex-direction:column; gap:7px;}
+  .q-option{
+    display:flex; align-items:center; gap:10px; font-size:13.5px; padding:8px 10px; border-radius:8px;
+    border:1.5px solid transparent; cursor:pointer;
+  }
+  .q-option:hover{background:var(--slate-100);}
+  .q-option input{accent-color:var(--teal-600); width:16px; height:16px;}
+  .q-block.locked .q-option{cursor:default; pointer-events:none;}
+  .q-block.locked .q-option.correct-ans{background:var(--green-100); border-color:var(--green-600);}
+  .q-block.locked .q-option.wrong-ans{background:var(--red-100); border-color:var(--red-600);}
+
+  .quiz-actions{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:6px;}
+  .quiz-result{
+    font-weight:800; font-size:14px; padding:10px 16px; border-radius:10px; display:none; align-items:center; gap:8px;
+  }
+  .quiz-result.show{display:inline-flex;}
+  .quiz-result.good{background:var(--green-100); color:var(--green-600);}
+  .quiz-result.mid{background:var(--amber-100); color:var(--amber-600);}
+  .quiz-result.low{background:var(--red-100); color:var(--red-600);}
+  .quiz-note{font-size:12px; color:var(--slate-500);}
+
+  .deliverable-box{
+    margin-top:24px; border-radius:12px; padding:18px 20px;
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-800));
+    color:#fff; display:flex; gap:14px; align-items:flex-start;
+  }
+  .deliverable-box .db-icon{
+    width:38px; height:38px; border-radius:9px; background:rgba(255,255,255,0.12); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+  .deliverable-box h4{color:var(--teal-100); font-size:11.5px; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;}
+  .deliverable-box p{font-size:14px; color:#e2e8f0; font-weight:500;}
+
+  .empty-state{
+    text-align:center; padding:50px 20px; color:var(--slate-500);
+  }
+  .empty-state .es-emoji{font-size:34px; margin-bottom:10px;}
+  .empty-state h3{color:var(--navy-900); margin-bottom:8px;}
+
+  /* ---------- FINAL REPORT ---------- */
+  .report-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:22px;}
+  .report-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px;}
+  .stat-card{background:var(--slate-100); border-radius:12px; padding:18px; text-align:center;}
+  .stat-card .stat-num{font-family:var(--font-head); font-size:26px; font-weight:800; color:var(--navy-900);}
+  .stat-card .stat-label{font-size:12px; color:var(--slate-500); font-weight:700; text-transform:uppercase; letter-spacing:0.04em; margin-top:4px;}
+  .report-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .report-table th{
+    text-align:left; background:var(--navy-900); color:#fff; padding:10px 12px; font-size:11.5px;
+    text-transform:uppercase; letter-spacing:0.04em; font-weight:700;
+  }
+  .report-table th:first-child{border-radius:8px 0 0 0;}
+  .report-table th:last-child{border-radius:0 8px 0 0;}
+  .report-table td{padding:10px 12px; border-bottom:1px solid var(--slate-200);}
+  .report-table tr:nth-child(even) td{background:var(--slate-100);}
+  .week-sum-row td{font-weight:800; background:var(--teal-100) !important; color:var(--navy-900);}
+  .score-pill{padding:3px 10px; border-radius:999px; font-weight:700; font-size:12.5px;}
+  .score-pill.hi{background:var(--green-100); color:var(--green-600);}
+  .score-pill.mid{background:var(--amber-100); color:var(--amber-600);}
+  .score-pill.lo{background:var(--red-100); color:var(--red-600);}
+
+  footer{padding:30px 0 50px; text-align:center; color:var(--slate-500); font-size:12.5px;}
+
+  @media (max-width: 720px){
+    .hero h1{font-size:26px;}
+    .control-panel{flex-direction:column; align-items:stretch;}
+    .week-tab{min-width:90px; font-size:12px;}
+    .report-stats{grid-template-columns:repeat(2,1fr);}
+    .week-panel{padding:22px 18px;}
+    .report-table{font-size:12px;}
+    .report-table th, .report-table td{padding:8px;}
+  }
+
+  @media print{
+    .hero, .control-panel, .week-nav-wrap, footer, .no-print{display:none !important;}
+    body{background:#fff;}
+    .week-panel{box-shadow:none; border:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-tag">● 6-Week Co-op Training Program</span>
+    <h1>Centralized Building Management System (BMS)</h1>
+    <p class="sub">A hands-on training track for building a live monitoring &amp; analytics platform that optimizes energy consumption, boosts operational efficiency, ensures occupant safety, enables predictive maintenance, and simplifies resource and facility management.</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎨 Figma</span>
+      <span class="hero-chip">🖥️ HTML / CSS / JavaScript</span>
+      <span class="hero-chip">🔗 Backend / API</span>
+      <span class="hero-chip">🐍 Python + Machine Learning</span>
+      <span class="hero-chip">30 Working Days · 5 Days / Week</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="control-panel">
+    <div class="student-field">
+      <label for="studentName">Student Name</label>
+      <div class="student-input-row">
+        <input type="text" id="studentName" placeholder="e.g. Sarah Al-Otaibi" autocomplete="off"/>
+        <button class="btn btn-primary" id="startBtn">Start / Switch</button>
+        <span class="current-student-badge" id="currentBadge">👤 <span id="currentBadgeName"></span></span>
+      </div>
+    </div>
+    <div class="progress-block">
+      <div class="progress-labels">
+        <span id="progressLabel">Select a student to begin tracking progress</span>
+        <span id="progressCount">0 / 30 days</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </section>
+
+  <div class="week-nav-wrap">
+    <nav class="week-nav" id="weekNav"></nav>
+  </div>
+</div>
+
+<main class="content-area">
+  <div class="wrap">
+    <div class="week-panel" id="weekPanel"></div>
+  </div>
+</main>
+
+<footer>BMS Co-op Training Plan · 6 Weeks · 30 Days · Generated as a single offline-ready HTML file</footer>
+
+<script>
+/* =========================================================
+   DATA MODEL
+   ========================================================= */
+const WEEKS = [
+{
+  title:"Understanding Scope & System Requirements",
+  goal:"Understand the BMS problem space, capture stakeholder requirements, define the system architecture, and document data/sensor needs before any design or coding begins.",
+  deliverable:"Requirements Specification Document + High-Level System Architecture Diagram",
+  days:[
+    {
+      title:"Introduction to BMS & Project Kickoff",
+      goals:[
+        "Understand what a Building Management System (BMS) is and its core functions",
+        "Review the project brief: live monitoring, analytics, energy optimization, safety, predictive maintenance, resource management",
+        "Identify key stakeholders (facility managers, engineers, tenants, energy team)",
+        "List the tech stack used in this co-op: Figma, HTML/CSS/JS, Backend/API, Python",
+        "Set up a shared project glossary document"
+      ],
+      code:null,
+      questions:[
+        {q:"What is the primary purpose of a Building Management System (BMS)?",options:["To manage employee payroll","To monitor and control building operations such as HVAC, lighting, and security","To design marketing materials","To handle customer support tickets"],correct:1},
+        {q:"Which of the following is NOT one of the goals stated for this project?",options:["Optimizing energy consumption","Enabling predictive maintenance","Automating social media posts","Ensuring occupant safety"],correct:2},
+        {q:"Which tool will be used to design the dashboard UI/UX before development?",options:["Photoshop","Figma","Python","Excel"],correct:1},
+        {q:"Who is most likely to be a key stakeholder for a BMS project?",options:["Facility manager","Graphic novel author","Restaurant chef","Airline pilot"],correct:0},
+        {q:"Which two technologies together power the backend/API layer built in Week 4?",options:["Node.js/Express or Python/Flask","Figma and CSS only","Microsoft Word and Excel","Photoshop and Illustrator"],correct:0}
+      ]
+    },
+    {
+      title:"Stakeholder & User Requirements Analysis",
+      goals:[
+        "Learn the difference between functional and non-functional requirements",
+        "Draft user personas (facility manager, maintenance technician, tenant)",
+        "Conduct a mock stakeholder interview to capture pain points",
+        "Prioritize requirements using the MoSCoW method",
+        "Document requirements in a shared requirements sheet"
+      ],
+      code:null,
+      questions:[
+        {q:"Functional requirements describe:",options:["How fast the system must respond","What the system should do","The color scheme of the UI","The company's budget"],correct:1},
+        {q:"An example of a non-functional requirement is:",options:["\"The system shall display real-time temperature\"","\"The system shall support user login\"","\"The dashboard must load within 2 seconds\"","\"The system shall send maintenance alerts\""],correct:2},
+        {q:"MoSCoW prioritization stands for:",options:["Must, Should, Could, Won't","More, Some, Cost, Work","Model, Scope, Cycle, Work","Manage, Schedule, Control, Watch"],correct:0},
+        {q:"Why create user personas early in the project?",options:["To decorate the presentation","To represent real user needs and guide design decisions","To replace requirement documents entirely","To assign employee salaries"],correct:1},
+        {q:"Which stakeholder would most likely prioritize \"predictive maintenance alerts\"?",options:["Marketing intern","Maintenance technician","Receptionist","Graphic designer"],correct:1}
+      ]
+    },
+    {
+      title:"System Architecture Overview",
+      goals:[
+        "Understand a typical 3-tier IoT/BMS architecture (sensors/devices, backend, front-end)",
+        "Learn about data flow from sensors to the dashboard",
+        "Explore where Python analytics fits into the architecture",
+        "Sketch a high-level architecture diagram",
+        "Identify data sources (temperature, energy meters, occupancy, HVAC status)"
+      ],
+      code:null,
+      questions:[
+        {q:"In a typical BMS architecture, sensors send data to:",options:["A backend/server for processing","Directly to the end user's eyes","Nowhere, they store locally forever","The Figma design file"],correct:0},
+        {q:"Where does Python-based machine learning typically fit in this architecture?",options:["In the sensor hardware only","In the analytics/backend layer processing collected data","In the Figma design layer","It has no role in BMS"],correct:1},
+        {q:"Which is an example of a BMS data source?",options:["Energy meter readings","A user's favorite movie","Stock market prices","Weather on Mars"],correct:0},
+        {q:"A 3-tier architecture generally consists of:",options:["Frontend, Backend, Database/Data layer","HTML, CSS, only","Figma, Photoshop, nothing else","Marketing, Sales, Support"],correct:0},
+        {q:"Why is it useful to sketch an architecture diagram before coding?",options:["It's required by law","It clarifies how components interact and reduces rework","It replaces the need for requirements","It is only for decoration"],correct:1}
+      ]
+    },
+    {
+      title:"Data Requirements & Sensor Types",
+      goals:[
+        "Study common BMS sensor types: temperature, humidity, occupancy, energy/power meters, smoke/fire",
+        "Understand sampling frequency and data volume considerations",
+        "Learn about units and typical value ranges (e.g., kWh, °C, %)",
+        "Map each sensor type to a dashboard widget",
+        "Note data quality issues (missing values, noise, outliers)"
+      ],
+      code:null,
+      questions:[
+        {q:"Which unit is commonly used to measure energy consumption?",options:["kWh","km/h","dB","Lux only"],correct:0},
+        {q:"Which sensor type would trigger a safety alert?",options:["Smoke/fire sensor","Humidity sensor","Occupancy sensor","Light sensor only"],correct:0},
+        {q:"A high sampling frequency for sensors generally results in:",options:["Less data but more accuracy","More data volume and finer-grained insights","No data at all","Lower system load automatically"],correct:1},
+        {q:"Which of these is a common data quality issue in sensor data?",options:["Missing values or outliers","Font mismatches","Wrong slide colors","Grammar mistakes"],correct:0},
+        {q:"Which widget would best display live occupancy data?",options:["A pie chart of employee salaries","A gauge or numeric counter showing current occupant count","A text file with random numbers","A static image"],correct:1}
+      ]
+    },
+    {
+      title:"Requirements Documentation & Wireframe Sketches",
+      goals:[
+        "Consolidate all requirements into a formal Requirements Specification Document",
+        "Sketch low-fidelity wireframes for the dashboard",
+        "Review the document with a mentor/stakeholder for feedback",
+        "Finalize acceptance criteria for the Week 1 deliverable",
+        "Prepare a short summary presentation of findings"
+      ],
+      code:null,
+      questions:[
+        {q:"What is the main purpose of a Requirements Specification Document?",options:["To formally capture what the system must do and its constraints","To replace the final product","To act as marketing material","To store source code"],correct:0},
+        {q:"Low-fidelity wireframes are best used for:",options:["Final pixel-perfect visuals","Quickly exploring layout ideas before detailed design","Writing backend code","Testing server performance"],correct:1},
+        {q:"Acceptance criteria define:",options:["The employees' vacation policy","Conditions that must be met for a deliverable to be considered complete","The company logo colors","The server's IP address"],correct:1},
+        {q:"Why review requirements with a mentor/stakeholder before moving on?",options:["It's optional and rarely useful","To validate assumptions and catch misunderstandings early","To avoid writing documentation","To skip the design phase"],correct:1},
+        {q:"What is the key deliverable at the end of Week 1?",options:["A finished dashboard UI","A requirements document and high-level architecture diagram","A trained ML model","A printed poster only"],correct:1}
+      ]
+    }
+  ]
+},
+{
+  title:"Designing the Dashboard in Figma",
+  goal:"Establish a consistent design system in Figma and translate requirements into wireframes, high-fidelity mockups, additional dashboard screens, and a clickable prototype.",
+  deliverable:"Complete Figma File: Dashboard Design System + Clickable Web Prototype",
+  days:[
+    {
+      title:"Figma Basics & Design System Setup",
+      goals:[
+        "Get familiar with the Figma interface (frames, layers, components)",
+        "Set up a design system: color palette, typography scale, spacing/grid",
+        "Create reusable components (buttons, cards, icons)",
+        "Define a style guide document",
+        "Organize the project file structure in Figma"
+      ],
+      code:null,
+      questions:[
+        {q:"In Figma, a reusable UI element (e.g., a button) is best created as a:",options:["Frame only","Component","Comment","Plugin"],correct:1},
+        {q:"A design system typically includes:",options:["Colors, typography, spacing, and components","Only marketing copy","Server code","Database schema"],correct:0},
+        {q:"Why use a consistent color palette across the dashboard?",options:["It has no real benefit","It ensures visual consistency and better usability","It slows down development","It is required by Figma to save files"],correct:1},
+        {q:"What is the benefit of grouping design elements into \"Frames\" in Figma?",options:["They organize layouts like artboards/screens","They automatically write code","They connect to a database","They compress image file size"],correct:0},
+        {q:"A typography scale defines:",options:["Font sizes and weights used consistently across the UI","The company's tax rate","Server response time","Sensor sampling frequency"],correct:0}
+      ]
+    },
+    {
+      title:"Wireframing Dashboard Layout",
+      goals:[
+        "Translate Week 1 wireframes into structured Figma layouts",
+        "Design the dashboard grid: sidebar navigation, main content area, top bar",
+        "Plan placement of key widgets (energy usage, alerts, occupancy, HVAC status)",
+        "Apply consistent spacing and alignment",
+        "Get peer feedback on the layout"
+      ],
+      code:null,
+      questions:[
+        {q:"A dashboard sidebar typically contains:",options:["Navigation links to different sections","Raw sensor data logs only","The full source code","Customer payment details"],correct:0},
+        {q:"Why is a grid system important in dashboard layout?",options:["It has no impact on design","It ensures elements align consistently and look organized","It replaces the need for components","It only matters for print media"],correct:1},
+        {q:"Which widget would likely be placed prominently on a BMS dashboard homepage?",options:["Real-time energy consumption summary","Employee birthday calendar","Stock photo gallery","Font list"],correct:0},
+        {q:"Peer feedback during wireframing helps to:",options:["Slow down the project unnecessarily","Catch usability issues early before development","Replace the need for a requirements document","Finalize the budget"],correct:1},
+        {q:"What is the purpose of a top bar in a dashboard UI?",options:["To store database backups","To show global info like search, notifications, or user profile","To display raw code","To hide navigation"],correct:1}
+      ]
+    },
+    {
+      title:"High-Fidelity Mockups — Main Dashboard",
+      goals:[
+        "Design pixel-perfect mockups for the main dashboard screen",
+        "Add real chart mockups (line, bar, gauge) for energy and sensor data",
+        "Design alert/notification banners for safety events",
+        "Apply the design system components consistently",
+        "Export assets/specs for the development team"
+      ],
+      code:null,
+      questions:[
+        {q:"High-fidelity mockups differ from wireframes because they:",options:["Are less detailed","Include final visual details like colors, fonts, and real content","Only exist on paper","Cannot include charts"],correct:1},
+        {q:"Which chart type is best suited for showing energy usage trends over time?",options:["Line chart","Pie chart of names","Word cloud","Scatter of colors"],correct:0},
+        {q:"A gauge chart is most appropriate for displaying:",options:["A single current value against a range (e.g., current temperature)","A list of employee names","A block of paragraph text","A calendar of events"],correct:0},
+        {q:"Why design a clear alert/notification banner for safety events?",options:["To ensure critical warnings (e.g., fire alarm) are immediately noticeable","To decorate the page","To hide important information","To slow down user response"],correct:0},
+        {q:"Exporting design specs for developers typically includes:",options:["Only the final invoice","Colors, spacing, fonts, and asset files (icons/images)","The company's legal contracts","Employee salaries"],correct:1}
+      ]
+    },
+    {
+      title:"Additional Dashboard Screens: Alerts, Reports & Settings",
+      goals:[
+        "Design a dedicated alerts/notifications center screen listing active and past alerts",
+        "Design a reports/analytics screen with historical trend charts",
+        "Design a settings screen for thresholds, user preferences, and account details",
+        "Reuse design system components across all new screens for consistency",
+        "Prepare a design handoff spec covering measurements, colors, and assets"
+      ],
+      code:null,
+      questions:[
+        {q:"Why design a dedicated alerts/notifications center screen?",options:["To give users a single place to review active and historical safety/system alerts","It has no practical use","To replace the main dashboard entirely","To store unrelated marketing content"],correct:0},
+        {q:"A reports/analytics screen would typically display:",options:["Historical trend charts for energy, occupancy, or equipment performance","A list of employee birthdays","The Figma file's version history","Random unrelated images"],correct:0},
+        {q:"A settings screen in a BMS dashboard is useful for:",options:["Letting users configure alert thresholds and preferences","Displaying live sensor charts only","Replacing the login screen","Compiling the front-end code"],correct:0},
+        {q:"Why reuse design system components across all new screens?",options:["To maintain visual and functional consistency throughout the product","It has no benefit","To make each screen look different on purpose","It is required by Figma to save the file"],correct:0},
+        {q:"What is a design handoff spec used for?",options:["Giving developers exact measurements, colors, and assets needed to build the UI","Replacing the need for a developer","Storing sensor data","Managing employee schedules"],correct:0}
+      ]
+    },
+    {
+      title:"Prototyping & Interaction Flow",
+      goals:[
+        "Link Figma frames together to create a clickable prototype",
+        "Define interaction flows (e.g., tapping an alert opens details)",
+        "Add micro-interactions/transitions for better UX",
+        "Conduct a usability walkthrough with a mentor/peer",
+        "Finalize and export the Week 2 Figma deliverable"
+      ],
+      code:null,
+      questions:[
+        {q:"A clickable Figma prototype is useful because it:",options:["Simulates the user experience before any code is written","Automatically generates backend code","Replaces the need for wireframes retroactively","Only works on paper"],correct:0},
+        {q:"An interaction flow defines:",options:["The sequence of screens and actions a user takes","The server's database schema","The company's hiring process","The font license terms"],correct:0},
+        {q:"Micro-interactions in UI design refer to:",options:["Small animations or feedback (e.g., button hover effects)","Major system architecture changes","Backend database triggers","Legal contract clauses"],correct:0},
+        {q:"Why conduct a usability walkthrough before finalizing the design?",options:["To identify confusing flows or UX issues early","It is required by Figma software","To increase file size","To skip stakeholder approval"],correct:0},
+        {q:"What is the key deliverable at the end of Week 2?",options:["A working Python model","A complete Figma file with a dashboard design system and clickable prototype","A finished backend API","A signed legal contract"],correct:1}
+      ]
+    }
+  ]
+},
+{
+  title:"Building the Live Dashboard (HTML/CSS/JS)",
+  goal:"Turn the Figma design into a functioning front-end dashboard with responsive layout, simulated real-time data, charts, and an alerting system.",
+  deliverable:"Functional Live Dashboard Prototype (HTML/CSS/JS) with Simulated Real-Time Data, Charts, and Alerts",
+  days:[
+    {
+      title:"HTML Structure & Layout",
+      goals:[
+        "Translate the Figma dashboard design into semantic HTML structure",
+        "Build the layout skeleton: header, sidebar nav, main content grid",
+        "Use semantic tags (header, nav, main, section, footer)",
+        "Set up the project folder structure (index.html, styles.css, script.js)",
+        "Validate the HTML structure for accessibility"
+      ],
+      code:{lang:"HTML", content:"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><title>BMS Dashboard</title></head>\n<body>\n  <header class=\"topbar\">BMS Dashboard</header>\n  <nav class=\"sidebar\">...</nav>\n  <main class=\"content\">\n    <section class=\"widgets\">...</section>\n  </main>\n</body>\n</html>"},
+      questions:[
+        {q:"Which HTML tag is most appropriate for the main navigation sidebar?",options:["<nav>","<marquee>","<blink>","<script>"],correct:0},
+        {q:"Semantic HTML tags are important because they:",options:["Improve accessibility and SEO by describing content meaning","Make the page load slower","Are purely decorative","Are deprecated in modern HTML"],correct:0},
+        {q:"Which tag should wrap the primary content area of the dashboard?",options:["<main>","<li>","<img>","<br>"],correct:0},
+        {q:"A typical front-end project folder structure includes:",options:["index.html, styles.css, script.js","Only a single .exe file","A Word document only","A Figma file only"],correct:0},
+        {q:"Why validate your HTML structure?",options:["To catch errors and ensure accessibility/standards compliance","It has no real benefit","To make the file larger","To remove all CSS"],correct:0}
+      ]
+    },
+    {
+      title:"CSS Styling & Responsive Design",
+      goals:[
+        "Apply the Figma design tokens (colors, typography, spacing) as CSS variables",
+        "Build a responsive grid layout using CSS Grid/Flexbox",
+        "Implement a mobile breakpoint for the sidebar (collapsible menu)",
+        "Style widget cards with shadows, borders, and hover/active states",
+        "Test the layout across different screen sizes"
+      ],
+      code:{lang:"CSS", content:":root {\n  --color-primary: #0ea5e9;\n  --space-md: 16px;\n}\n.widget-card {\n  display: grid;\n  gap: var(--space-md);\n  box-shadow: 0 2px 8px rgba(0,0,0,.08);\n}\n@media (max-width: 768px) {\n  .sidebar { display: none; }\n}"},
+      questions:[
+        {q:"CSS custom properties (variables) are declared using:",options:["--variable-name: value;","$variable-name: value;","@variable-name: value;","#variable-name: value;"],correct:0},
+        {q:"Which CSS layout method is best suited for a 2D dashboard grid (rows and columns)?",options:["CSS Grid","<table> only","Inline styles only","CSS Grid is never used for dashboards"],correct:0},
+        {q:"A media query is used to:",options:["Apply different styles based on screen size or device characteristics","Load external fonts only","Connect to a database","Send API requests"],correct:0},
+        {q:"On smaller screens, a common responsive pattern for sidebars is to:",options:["Collapse into a hamburger menu","Make it permanently full-screen","Delete it entirely with no alternative","Duplicate it three times"],correct:0},
+        {q:"Why test your layout across multiple screen sizes?",options:["To ensure the dashboard remains usable on desktop, tablet, and mobile","It's unnecessary once it works on one screen","To increase server load","To reduce accessibility"],correct:0}
+      ]
+    },
+    {
+      title:"JavaScript — Real-Time Data Simulation",
+      goals:[
+        "Write JavaScript to simulate live sensor data (temperature, energy, occupancy) using setInterval",
+        "Update DOM elements dynamically with new simulated values",
+        "Structure data using JavaScript objects/arrays",
+        "Implement basic state management (a current readings object)",
+        "Add smooth UI updates without full page reloads"
+      ],
+      code:{lang:"JavaScript", content:"let readings = { temp: 22, energy: 340 };\n\nsetInterval(() => {\n  readings.temp += (Math.random() - 0.5);\n  document.getElementById('temp-value').textContent =\n    readings.temp.toFixed(1) + '°C';\n}, 2000);"},
+      questions:[
+        {q:"Which JavaScript function is commonly used to repeatedly update data at fixed time intervals?",options:["setInterval()","alert()","document.write()","console.log() only"],correct:0},
+        {q:"To update the text of an element with id \"temp-value\", you would use:",options:["document.getElementById('temp-value').textContent = value;","document.temp = value;","window.location = value;","fetch('temp-value')"],correct:0},
+        {q:"Why simulate data instead of connecting to real sensors at this stage?",options:["To test the dashboard's UI/logic before real hardware/backend integration is ready","Real sensors are illegal to use","JavaScript cannot handle real data ever","Simulation is required by Figma"],correct:0},
+        {q:"Storing current sensor readings in a JavaScript object helps to:",options:["Centralize and manage application state cleanly","Slow down the browser intentionally","Replace the need for HTML","Automatically train ML models"],correct:0},
+        {q:"Updating the DOM without a full page reload provides:",options:["A smoother, more real-time user experience","No benefit compared to reloading","Slower performance always","Broken layouts"],correct:0}
+      ]
+    },
+    {
+      title:"Charts & Data Visualization",
+      goals:[
+        "Build simple charts using the HTML5 Canvas API for offline use (no external library dependency)",
+        "Visualize energy consumption trends as a line chart",
+        "Visualize occupancy as a bar/gauge indicator",
+        "Update charts dynamically as simulated data changes",
+        "Ensure charts are legible and responsive"
+      ],
+      code:{lang:"JavaScript", content:"const ctx = document.getElementById('energyChart').getContext('2d');\nctx.beginPath();\ndata.forEach((v, i) => {\n  i === 0 ? ctx.moveTo(i * 20, 100 - v) : ctx.lineTo(i * 20, 100 - v);\n});\nctx.stroke();"},
+      questions:[
+        {q:"Which HTML element is used to draw custom graphics like charts directly in the browser?",options:["<canvas>","<table>","<input>","<label>"],correct:0},
+        {q:"To get the drawing context of a canvas element, you use:",options:["canvas.getContext('2d')","canvas.draw()","canvas.render()","canvas.paint()"],correct:0},
+        {q:"A line chart is most appropriate for visualizing:",options:["A trend of a value (e.g., energy usage) over time","A single categorical label","An image file","A static color"],correct:0},
+        {q:"Why update charts dynamically as new data arrives?",options:["To reflect real-time or simulated live building conditions","Charts cannot be updated once drawn","It is not possible in JavaScript","It only matters for offline reports"],correct:0},
+        {q:"What should be prioritized when designing dashboard charts?",options:["Clarity, legibility, and appropriate scale","Using as many colors as possible","Removing all labels","Making text as small as possible"],correct:0}
+      ]
+    },
+    {
+      title:"Alerts & Notifications System",
+      goals:[
+        "Design logic to trigger alerts when sensor values exceed thresholds (e.g., temp > 30°C)",
+        "Build a JS notification component that appears in the dashboard UI",
+        "Style alerts by severity (info, warning, critical)",
+        "Log alert history in a JavaScript array",
+        "Test the alert system with simulated edge-case values"
+      ],
+      code:{lang:"JavaScript", content:"function checkThreshold(temp) {\n  if (temp > 30) {\n    triggerAlert('critical', 'High temperature detected: ' + temp + '°C');\n  }\n}"},
+      questions:[
+        {q:"A threshold-based alert system triggers a notification when:",options:["A sensor value crosses a predefined limit","The page is refreshed","The user changes the browser tab","The Figma file is opened"],correct:0},
+        {q:"Why categorize alerts by severity (info, warning, critical)?",options:["To help users quickly prioritize which issues need immediate attention","It has no practical purpose","To make the code longer","It is only for visual decoration"],correct:0},
+        {q:"Storing triggered alerts in an array allows you to:",options:["Maintain a history log of past alerts","Automatically fix the underlying issue","Delete all sensor data","Replace the need for thresholds"],correct:0},
+        {q:"A \"critical\" alert (e.g., fire detected) should typically be styled with:",options:["A prominent, high-contrast color like red","The same subtle gray as regular text","An invisible style","A tiny, hard-to-notice font"],correct:0},
+        {q:"Testing with edge-case values (e.g., exactly at the threshold) helps to:",options:["Ensure the alert logic behaves correctly at boundaries","Waste development time unnecessarily","Break the dashboard on purpose","Replace the need for real sensors permanently"],correct:0}
+      ]
+    }
+  ]
+},
+{
+  title:"Backend & Data Integration Layer",
+  goal:"Build a lightweight backend/API layer that stores and serves structured sensor data, connecting the live dashboard to a real data source and preparing the ground for analytics integration.",
+  deliverable:"Working Backend/API Layer Serving Structured Sensor Data to the Dashboard, with Persistent Storage and Logging",
+  days:[
+    {
+      title:"Backend & API Fundamentals",
+      goals:[
+        "Understand what a backend/API layer does in a BMS architecture",
+        "Learn REST API basics: endpoints and HTTP methods (GET, POST, PUT, DELETE)",
+        "Understand client-server communication and JSON as the data exchange format",
+        "Compare lightweight backend framework options (e.g., Node.js/Express or Python/Flask)",
+        "Set up a basic project structure for the backend service"
+      ],
+      code:{lang:"JavaScript", content:"const express = require('express');\nconst app = express();\n\napp.get('/api/sensors', (req, res) => {\n  res.json({ temperature: 22.5, energy: 340 });\n});\n\napp.listen(3000);"},
+      questions:[
+        {q:"What is the main role of a backend/API layer in a BMS system?",options:["To serve, store, and manage data between sensors/database and the front-end dashboard","To design the UI colors","To compile CSS stylesheets","To create Figma prototypes"],correct:0},
+        {q:"Which HTTP method is typically used to retrieve data from an API?",options:["GET","DELETE","PATCH only","None, HTTP is not used"],correct:0},
+        {q:"REST APIs commonly exchange data using which format?",options:["JSON","DOCX","Figma files","PSD"],correct:0},
+        {q:"Which of these is a popular lightweight backend framework?",options:["Express (Node.js) or Flask (Python)","Figma","CSS Grid","Photoshop"],correct:0},
+        {q:"Client-server communication means:",options:["The front-end (client) requests data from a server, which responds with the requested data","The client stores its own server internally","There is no communication needed","Only the server can request data from itself"],correct:0}
+      ]
+    },
+    {
+      title:"Designing the Data Model & Database Schema",
+      goals:[
+        "Learn the basics of structuring a database schema for sensor/building data",
+        "Define tables/collections for sensors, readings, alerts, and equipment",
+        "Understand relationships between entities (e.g., a sensor has many readings)",
+        "Choose an appropriate data storage approach (SQL vs NoSQL) for time-series data",
+        "Sketch the schema diagram"
+      ],
+      code:{lang:"SQL", content:"CREATE TABLE readings (\n  id INTEGER PRIMARY KEY,\n  sensor_id INTEGER,\n  value FLOAT,\n  timestamp DATETIME\n);"},
+      questions:[
+        {q:"A database schema defines:",options:["The structure of tables/fields and how data relates to each other","The color scheme of the dashboard","The dashboard's CSS grid layout","The Figma component library"],correct:0},
+        {q:"In a relational schema, \"a sensor has many readings\" describes:",options:["A one-to-many relationship","A circular reference with no meaning","A CSS class","A Figma frame"],correct:0},
+        {q:"Which type of database is often well-suited for high-volume time-series sensor data?",options:["A time-series or NoSQL database optimized for time-stamped data","A spreadsheet only","A single text file","None, sensor data cannot be stored"],correct:0},
+        {q:"SQL databases organize data primarily using:",options:["Tables with rows and columns","Random unstructured blobs only","Figma frames","CSS selectors"],correct:0},
+        {q:"Why sketch a schema diagram before building the database?",options:["To visualize entities and relationships and avoid structural mistakes later","It has no practical value","To replace the need for a backend","To skip requirements gathering"],correct:0}
+      ]
+    },
+    {
+      title:"Building a REST API to Serve Sensor Data",
+      goals:[
+        "Build REST endpoints to GET sensor readings and POST new readings",
+        "Implement basic request validation and error handling",
+        "Return well-structured JSON responses",
+        "Test endpoints using a tool like Postman or curl",
+        "Document the API endpoints for the team"
+      ],
+      code:{lang:"JavaScript", content:"app.post('/api/readings', (req, res) => {\n  const { sensorId, value } = req.body;\n  if (!sensorId || value == null) {\n    return res.status(400).json({ error: 'Missing fields' });\n  }\n  res.status(201).json({ success: true });\n});"},
+      questions:[
+        {q:"A well-designed REST endpoint like GET /api/sensors/:id should return:",options:["The specific sensor's data in a structured JSON format","An image file only","A Figma component","Raw HTML with no data"],correct:0},
+        {q:"Why implement request validation in an API?",options:["To ensure incoming data is correct and prevent errors/security issues","It has no benefit","To make the code longer for no reason","To slow down responses intentionally"],correct:0},
+        {q:"A tool commonly used to manually test API endpoints is:",options:["Postman","Figma","Photoshop","matplotlib"],correct:0},
+        {q:"What should an API return when a request is invalid or fails?",options:["An appropriate error status code and message (e.g., 400 Bad Request)","Nothing at all, silently","A random success message","The entire database dump"],correct:0},
+        {q:"Why document API endpoints for the team?",options:["So other developers (e.g., front-end) know how to correctly call and use the API","Documentation is unnecessary once code is written","To replace the need for testing","It only matters for legal reasons"],correct:0}
+      ]
+    },
+    {
+      title:"Connecting the Dashboard to the Backend API",
+      goals:[
+        "Replace simulated JavaScript data in the dashboard with real fetch() calls to the backend API",
+        "Handle asynchronous data fetching with async/await",
+        "Update dashboard widgets and charts dynamically based on API responses",
+        "Handle loading and error states in the front-end",
+        "Test the full data flow: backend → API → dashboard UI"
+      ],
+      code:{lang:"JavaScript", content:"async function loadReadings() {\n  const res = await fetch('/api/sensors');\n  const data = await res.json();\n  document.getElementById('temp-value').textContent = data.temperature + '°C';\n}"},
+      questions:[
+        {q:"Which JavaScript function is used to make HTTP requests to an API from the browser?",options:["fetch()","alert()","console.log()","setTimeout() only"],correct:0},
+        {q:"The \"async/await\" syntax in JavaScript is used to:",options:["Handle asynchronous operations like API calls more readably","Style CSS elements","Compile backend code","Create Figma components"],correct:0},
+        {q:"Replacing simulated data with real API calls is an example of:",options:["Moving from a mock/prototype stage to real data integration","Removing the need for a dashboard entirely","Breaking the front-end intentionally","A purely cosmetic change with no functional impact"],correct:0},
+        {q:"If an API call fails, the dashboard should:",options:["Show a clear error state or fallback message to the user","Crash without any message","Ignore the failure and show fake data forever","Delete all data"],correct:0},
+        {q:"Testing the full data flow (backend → API → dashboard) verifies:",options:["That real data correctly reaches and displays in the user interface","Only that the Figma file opens correctly","Only that the backend compiles","Nothing useful"],correct:0}
+      ]
+    },
+    {
+      title:"Data Storage, Logging & API Testing",
+      goals:[
+        "Implement persistent storage for incoming sensor readings (file-based or lightweight database)",
+        "Add logging to track API requests and errors",
+        "Write basic tests to confirm API endpoints behave as expected",
+        "Review API performance and identify potential bottlenecks",
+        "Finalize and document the Week 4 backend deliverable"
+      ],
+      code:{lang:"JavaScript", content:"app.use((req, res, next) => {\n  console.log(new Date().toISOString(), req.method, req.url);\n  next();\n});"},
+      questions:[
+        {q:"Persistent storage for sensor readings is important because it:",options:["Preserves historical data for later analysis and reporting","Has no value once data is displayed once","Is only useful for Figma files","Replaces the need for an API entirely"],correct:0},
+        {q:"Logging API requests and errors helps developers to:",options:["Diagnose issues and monitor system behavior over time","Make the code run slower on purpose","Replace the need for testing","Hide problems from the team"],correct:0},
+        {q:"Writing basic tests for API endpoints helps to:",options:["Confirm the API behaves correctly and catch regressions early","Make development slower with no benefit","Replace the need for a database","Guarantee the UI design is correct"],correct:0},
+        {q:"Identifying performance bottlenecks in an API is important because it:",options:["Helps ensure the system stays responsive as data volume grows","Has no impact on the dashboard experience","Only matters for design tools","Is unrelated to backend development"],correct:0},
+        {q:"What is the key deliverable at the end of Week 4?",options:["A working backend/API layer serving structured sensor data to the dashboard","A finished slide presentation","A Figma file only","A printed poster only"],correct:0}
+      ]
+    }
+  ]
+},
+{
+  title:"AI Analytics & Predictive Maintenance",
+  goal:"Use Python to process sensor data, detect anomalies, and build a simple machine learning model that predicts equipment maintenance needs.",
+  deliverable:"Python Analytics Pipeline: Anomaly Detection + Predictive Maintenance Model with Evaluation Report",
+  days:[
+    {
+      title:"Python Data Processing Basics",
+      goals:[
+        "Set up a Python environment with pandas and numpy",
+        "Load and explore sample BMS sensor datasets (CSV)",
+        "Perform basic data exploration (head, describe, info)",
+        "Understand data types relevant to time-series sensor data",
+        "Visualize raw data trends using matplotlib"
+      ],
+      code:{lang:"Python", content:"import pandas as pd\n\ndf = pd.read_csv('sensor_data.csv')\nprint(df.describe())"},
+      questions:[
+        {q:"Which Python library is commonly used for data manipulation with DataFrames?",options:["pandas","Photoshop","Figma","http"],correct:0},
+        {q:"Which pandas function loads a CSV file into a DataFrame?",options:["pd.read_csv()","pd.load()","pd.open_csv()","pd.import_csv()"],correct:0},
+        {q:"The df.describe() method in pandas is used to:",options:["Show summary statistics (mean, std, min, max) of numeric columns","Delete the DataFrame","Connect to a database","Train a machine learning model"],correct:0},
+        {q:"Time-series sensor data typically includes:",options:["A timestamp column paired with measured values over time","Only categorical text with no order","Random unrelated images","Only a single value with no time reference"],correct:0},
+        {q:"Which library is commonly used for basic data visualization in Python?",options:["matplotlib","Photoshop","Figma","Excel macros"],correct:0}
+      ]
+    },
+    {
+      title:"Data Cleaning & Feature Engineering",
+      goals:[
+        "Identify and handle missing values in the sensor dataset",
+        "Detect and address outliers in sensor readings",
+        "Create new features (e.g., rolling averages, time-of-day indicators)",
+        "Normalize/scale numeric features for modeling",
+        "Split data into training and testing sets"
+      ],
+      code:{lang:"Python", content:"df['rolling_avg'] = df['temperature'].rolling(window=5).mean()\ndf = df.dropna()"},
+      questions:[
+        {q:"A common way to handle missing values in a dataset is to:",options:["Fill them with a mean/median value or drop the rows","Always ignore the entire dataset","Convert them into images","Delete the whole column without checking"],correct:0},
+        {q:"Feature engineering refers to:",options:["Creating new, useful input variables from raw data to improve model performance","Designing the app's UI","Writing HTML markup","Styling Figma components"],correct:0},
+        {q:"A rolling average feature is useful for sensor data because it:",options:["Smooths out short-term fluctuations to reveal trends","Deletes all historical data","Has no effect on time-series data","Only works with text data"],correct:0},
+        {q:"Splitting data into training and testing sets is done to:",options:["Evaluate how well a model generalizes to unseen data","Make the dataset smaller for no reason","Avoid using Python","Guarantee 100% accuracy"],correct:0},
+        {q:"Normalizing/scaling numeric features helps because:",options:["It puts features on a similar scale, which many ML algorithms perform better with","It deletes outliers automatically","It converts data into images","It has no impact on model training"],correct:0}
+      ]
+    },
+    {
+      title:"Simple ML Model — Anomaly Detection",
+      goals:[
+        "Learn the basic concept of anomaly detection in sensor data",
+        "Implement a simple statistical or ML-based anomaly detector (e.g., Isolation Forest)",
+        "Apply the model to flag unusual energy/temperature readings",
+        "Visualize detected anomalies on a time-series plot",
+        "Interpret results with the team"
+      ],
+      code:{lang:"Python", content:"from sklearn.ensemble import IsolationForest\n\nmodel = IsolationForest(contamination=0.05)\ndf['anomaly'] = model.fit_predict(df[['temperature', 'energy']])"},
+      questions:[
+        {q:"Anomaly detection in BMS data is used to:",options:["Identify unusual patterns that may indicate a fault or inefficiency","Design the dashboard's UI colors","Style CSS grids","Compile a Figma prototype"],correct:0},
+        {q:"A z-score measures:",options:["How many standard deviations a data point is from the mean","The building's square footage","The number of Figma frames","The app's download size"],correct:0},
+        {q:"Isolation Forest is an example of:",options:["An unsupervised machine learning algorithm often used for anomaly detection","A CSS layout method","A Figma component","A database query language"],correct:0},
+        {q:"Visualizing anomalies on a time-series plot helps to:",options:["Clearly see when and where unusual readings occurred","Hide the results from stakeholders","Replace the need for a model entirely","Automatically fix hardware issues"],correct:0},
+        {q:"Why interpret ML results with the team rather than relying on the model alone?",options:["Domain expertise helps validate whether flagged anomalies are meaningful","Models are always 100% correct","It is a waste of time","It has no value"],correct:0}
+      ]
+    },
+    {
+      title:"Predictive Maintenance Model",
+      goals:[
+        "Understand predictive maintenance vs reactive maintenance",
+        "Prepare historical equipment data (e.g., runtime hours, vibration, temperature) for modeling",
+        "Train a simple classification/regression model to predict equipment failure risk",
+        "Evaluate feature importance to understand key failure indicators",
+        "Discuss how predictions would feed into dashboard alerts"
+      ],
+      code:{lang:"Python", content:"from sklearn.ensemble import RandomForestClassifier\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\nimportances = model.feature_importances_"},
+      questions:[
+        {q:"Predictive maintenance aims to:",options:["Predict equipment issues before they cause failure, enabling proactive repairs","Only fix equipment after it breaks","Ignore equipment condition entirely","Replace all equipment every month regardless of condition"],correct:0},
+        {q:"Reactive maintenance differs from predictive maintenance because it:",options:["Responds to equipment failures only after they occur","Predicts failures in advance","Uses machine learning exclusively","Is always cheaper and better"],correct:0},
+        {q:"Which algorithm could be used for a simple predictive maintenance classification task?",options:["Random Forest","CSS Grid","Figma component","HTTP GET request"],correct:0},
+        {q:"Feature importance in a trained model helps identify:",options:["Which input variables most influence the model's predictions","The company's stock price","The Figma color palette","The dashboard's CSS grid layout"],correct:0},
+        {q:"How would predictive maintenance model outputs typically be used in the BMS system?",options:["Feed into dashboard alerts warning of at-risk equipment","Have no connection to the dashboard at all","Only be used to write reports once a year","Replace the backend API entirely"],correct:0}
+      ]
+    },
+    {
+      title:"Model Evaluation & Visualization",
+      goals:[
+        "Evaluate model performance using appropriate metrics (accuracy, precision/recall, or RMSE)",
+        "Visualize model results (confusion matrix or prediction vs actual plots)",
+        "Document model limitations and assumptions",
+        "Summarize analytics findings for stakeholders",
+        "Prepare the Week 5 analytics report and deliverable"
+      ],
+      code:{lang:"Python", content:"from sklearn.metrics import classification_report\n\nprint(classification_report(y_test, model.predict(X_test)))"},
+      questions:[
+        {q:"Precision and recall are commonly used to evaluate:",options:["Classification model performance","CSS layout quality","Figma prototype flow","Backend server uptime"],correct:0},
+        {q:"A confusion matrix helps visualize:",options:["The counts of correct and incorrect predictions by class","The building's floor plan","The color palette of the dashboard","The app's navigation structure"],correct:0},
+        {q:"RMSE (Root Mean Squared Error) is typically used to evaluate:",options:["Regression model prediction accuracy","UI button colors","Figma component naming","HTML validity"],correct:0},
+        {q:"Why document a model's limitations and assumptions?",options:["To ensure stakeholders understand where predictions may be less reliable","It is unnecessary once a model is built","To hide results from the team","To replace the need for testing"],correct:0},
+        {q:"What is the key deliverable at the end of Week 5?",options:["A Python analytics script/model with an evaluation report","A Figma file only","A backend API only","An HTML dashboard only"],correct:0}
+      ]
+    }
+  ]
+},
+{
+  title:"Integration & Final Presentation",
+  goal:"Integrate the dashboard, backend API, and analytics pipeline into one cohesive system, test end-to-end, and present the final results.",
+  deliverable:"Fully Integrated BMS Demo (Dashboard + Backend API + Analytics) with Final Presentation and Program Report",
+  days:[
+    {
+      title:"System Integration Planning",
+      goals:[
+        "Map out how the dashboard, backend API, and Python analytics will connect",
+        "Define data contracts/formats shared between components (e.g., JSON schema)",
+        "Identify integration risks and dependencies",
+        "Create an integration timeline for the final week",
+        "Assign responsibilities for integration tasks"
+      ],
+      code:null,
+      questions:[
+        {q:"A \"data contract\" between system components defines:",options:["The agreed structure/format of data exchanged between them","The legal employment contract","The Figma license terms","The building's insurance policy"],correct:0},
+        {q:"Why is it important to plan integration before connecting all components?",options:["To reduce risks and avoid last-minute conflicts between systems","It has no benefit","Integration never has risks","Planning wastes time"],correct:0},
+        {q:"JSON is commonly used as a data format because it:",options:["Is lightweight, human-readable, and widely supported across languages","Only works in Python","Cannot represent nested data","Is a design tool"],correct:0},
+        {q:"Identifying integration risks early helps teams to:",options:["Proactively address potential blockers before the final demo","Ignore problems until launch day","Avoid documenting the project","Skip testing entirely"],correct:0},
+        {q:"Which three main components need to be integrated in this project?",options:["Web dashboard, backend API, Python analytics","Figma, PowerPoint, Excel","Only the design files","Only the requirements document"],correct:0}
+      ]
+    },
+    {
+      title:"Connecting Dashboard, Backend API & Analytics Pipeline",
+      goals:[
+        "Connect the HTML/CSS/JS dashboard to the backend API built in Week 4",
+        "Feed the Python analytics outputs (anomalies, maintenance predictions) into the backend so the dashboard can display them",
+        "Ensure the dashboard reflects synchronized, real data rather than simulated values",
+        "Handle data format consistency across JavaScript and Python",
+        "Test the full data flow end-to-end for consistency"
+      ],
+      code:null,
+      questions:[
+        {q:"Why connect the dashboard to the backend API instead of keeping simulated data?",options:["To display real, consistent, and up-to-date information from a single source of truth","It is not necessary at all","To make the dashboard slower","To duplicate effort unnecessarily"],correct:0},
+        {q:"When both JavaScript and Python work with the same JSON data, what matters most?",options:["Consistent field names and data types in the JSON structure","Using different formats for each language","Ignoring data types entirely","Only testing the Python side"],correct:0},
+        {q:"Feeding analytics outputs (e.g., anomaly flags) into the backend allows the dashboard to:",options:["Display predictive maintenance alerts and insights to users in real time","Ignore the analytics results completely","Replace the need for a database","Automatically redesign the UI"],correct:0},
+        {q:"If the Python model flags an equipment anomaly, what should ideally happen on the dashboard?",options:["An alert or insight should appear reflecting the flagged issue","Nothing, they are unrelated","The dashboard should crash","The alert should be permanently hidden"],correct:0},
+        {q:"Testing the full data flow end-to-end helps confirm:",options:["Data moves correctly from the database through the API to the dashboard UI","Only that the Figma file opens correctly","Only that the backend compiles","Nothing useful"],correct:0}
+      ]
+    },
+    {
+      title:"Testing & Bug Fixing",
+      goals:[
+        "Perform end-to-end testing across the dashboard, backend API, and analytics pipeline",
+        "Log and prioritize discovered bugs",
+        "Fix critical bugs affecting core functionality (alerts, data display)",
+        "Re-test fixed areas to confirm resolution",
+        "Document known issues/limitations for the final report"
+      ],
+      code:null,
+      questions:[
+        {q:"End-to-end testing verifies:",options:["That the entire system works correctly from data source to user-facing UI","Only the color scheme","Only the Figma file","Only the Python code in isolation"],correct:0},
+        {q:"Why prioritize bugs before fixing them?",options:["To address the most critical/impactful issues first given limited time","All bugs are equally unimportant","Prioritization is unnecessary","To fix the easiest bugs only regardless of impact"],correct:0},
+        {q:"After fixing a bug, what should you do next?",options:["Re-test the affected area to confirm the fix works","Immediately delete the test cases","Assume it's fixed without checking","Move on without any verification"],correct:0},
+        {q:"Documenting known issues/limitations in a final report is important because it:",options:["Sets honest expectations with stakeholders about the current state of the system","Hides problems from stakeholders","Is unnecessary if the demo looks fine","Replaces the need for testing"],correct:0},
+        {q:"A \"critical\" bug is best described as one that:",options:["Significantly breaks core functionality (e.g., alerts not working)","Only affects a minor font size","Has zero impact on users","Is purely cosmetic"],correct:0}
+      ]
+    },
+    {
+      title:"Final Presentation Preparation",
+      goals:[
+        "Compile the project journey into a final presentation (problem, solution, architecture, demo)",
+        "Prepare a live or recorded demo of the dashboard, backend API, and analytics",
+        "Highlight key achievements and lessons learned",
+        "Rehearse the presentation and time it appropriately",
+        "Gather supporting visuals (screenshots, diagrams, charts)"
+      ],
+      code:null,
+      questions:[
+        {q:"A strong final presentation for a BMS project should include:",options:["Problem statement, solution overview, architecture, and a live demo","Only raw code with no explanation","Only the budget spreadsheet","Only the Figma file with no context"],correct:0},
+        {q:"Why rehearse a presentation before delivering it?",options:["To ensure clear delivery and appropriate timing","Rehearsal has no impact on presentation quality","It wastes preparation time","It is only needed for written reports"],correct:0},
+        {q:"Including screenshots and diagrams in a presentation helps to:",options:["Make technical concepts easier to understand visually","Slow down the audience unnecessarily","Replace the need for a demo entirely","Hide the actual results"],correct:0},
+        {q:"Highlighting \"lessons learned\" in a final presentation demonstrates:",options:["Reflective growth and understanding of the project's challenges","That the project had no value","That documentation is unnecessary","That the team ignored feedback"],correct:0},
+        {q:"What best distinguishes a live demo from a static presentation slide?",options:["It shows the actual working system in real time","It is always less convincing","It cannot show real data","It replaces the need for any explanation"],correct:0}
+      ]
+    },
+    {
+      title:"Final Demo Day & Wrap-Up",
+      goals:[
+        "Deliver the final live demo of the integrated BMS system (dashboard + backend API + analytics)",
+        "Present the final report summarizing all 6 weeks of work",
+        "Reflect on skills gained across Figma, front-end development, backend/API development, and Python/ML",
+        "Collect feedback from mentors/stakeholders",
+        "Complete the final Co-op program report and quiz"
+      ],
+      code:null,
+      questions:[
+        {q:"The final demo day is meant to showcase:",options:["The fully integrated BMS system working end-to-end","Only the initial requirements document","Only the Figma wireframes","Nothing, it's just a formality"],correct:0},
+        {q:"Across this 6-week co-op, which four main tool/technology areas were used?",options:["Figma, HTML/CSS/JS, Backend/API, Python","Only Python","Only Figma","Excel, Word, PowerPoint, Outlook"],correct:0},
+        {q:"Why collect feedback from mentors/stakeholders at the end of the program?",options:["To gain insights for improvement and validate the project's success","Feedback has no value at this stage","To replace the need for a final report","To avoid reflecting on the work done"],correct:0},
+        {q:"Reflecting on skills gained throughout the co-op helps the student to:",options:["Recognize growth and identify areas for further development","Forget what was learned","Avoid applying skills in the future","Have no value at all"],correct:0},
+        {q:"What best completes the 6-week Co-op training journey?",options:["A final integrated demo, final report, and reflection on skills gained","Stopping after Week 3","Skipping the final presentation","Only submitting Figma files"],correct:0}
+      ]
+    }
+  ]
+}
+];
+
+const TOTAL_DAYS = WEEKS.reduce((sum,w)=>sum+w.days.length,0); // 30
+const STORAGE_KEY = 'bms_coop_students_v1';
+const CURRENT_KEY = 'bms_coop_current_student_v1';
+
+/* =========================================================
+   GOOGLE FORM CONFIG
+   Fill these in after creating your Google Form:
+   1) Create a Google Form with these Short Answer fields, in this order:
+      Student Name, Days Completed, Total Score, Overall Percentage,
+      Week 1 Score, Week 2 Score, Week 3 Score, Week 4 Score,
+      Week 5 Score, Week 6 Score
+   2) Click the 3-dot menu > "Get pre-filled link", fill any dummy value
+      in each field, click "Get link", then copy that link.
+   3) In the copied link, find each "entry.XXXXXXXXX=" parameter and match
+      it to the correct field below.
+   4) Take the base form URL (ends in /viewform), replace "/viewform" with
+      "/formResponse", and paste it as actionUrl below.
+   Leave actionUrl empty ('') to disable auto-sending.
+   ========================================================= */
+const GOOGLE_FORM = {
+  actionUrl: '', // e.g. 'https://docs.google.com/forms/d/e/XXXXXXXXXXXXXXXXXXXXXXXX/formResponse'
+  entries: {
+    name:       'entry.111111111',
+    daysDone:   'entry.222222222',
+    totalScore: 'entry.333333333',
+    percentage: 'entry.444444444',
+    week1:      'entry.555555555',
+    week2:      'entry.666666666',
+    week3:      'entry.777777777',
+    week4:      'entry.888888888',
+    week5:      'entry.999999999',
+    week6:      'entry.101010101'
+  }
+};
+
+function sendReportToGoogleForm(payload){
+  if(!GOOGLE_FORM.actionUrl){
+    return Promise.resolve({sent:false, reason:'not-configured'});
+  }
+  const fd = new FormData();
+  fd.append(GOOGLE_FORM.entries.name, payload.name);
+  fd.append(GOOGLE_FORM.entries.daysDone, payload.daysDone);
+  fd.append(GOOGLE_FORM.entries.totalScore, payload.totalScore);
+  fd.append(GOOGLE_FORM.entries.percentage, payload.percentage + '%');
+  fd.append(GOOGLE_FORM.entries.week1, payload.weeks[0]);
+  fd.append(GOOGLE_FORM.entries.week2, payload.weeks[1]);
+  fd.append(GOOGLE_FORM.entries.week3, payload.weeks[2]);
+  fd.append(GOOGLE_FORM.entries.week4, payload.weeks[3]);
+  fd.append(GOOGLE_FORM.entries.week5, payload.weeks[4]);
+  fd.append(GOOGLE_FORM.entries.week6, payload.weeks[5]);
+
+  return fetch(GOOGLE_FORM.actionUrl, { method:'POST', mode:'no-cors', body: fd })
+    .then(()=> ({sent:true}))
+    .catch(()=> ({sent:false, reason:'network-error'}));
+}
+
+let currentStudent = null;
+let activeWeek = 0;
+let openDays = {}; // key: globalDayId -> bool
+
+/* =========================================================
+   PERSISTENCE HELPERS
+   ========================================================= */
+function loadStudents(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveStudents(data){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function getStudentRecord(name){
+  const all = loadStudents();
+  if(!all[name]) all[name] = { results:{} }; // results[globalDayId] = {score, answers:[], submittedAt}
+  return all[name];
+}
+function saveStudentRecord(name, record){
+  const all = loadStudents();
+  all[name] = record;
+  saveStudents(all);
+}
+
+function globalDayId(weekIdx, dayIdx){ return weekIdx*5 + dayIdx + 1; }
+
+/* =========================================================
+   RENDER: TOP CONTROLS
+   ========================================================= */
+function renderTopControls(){
+  const badge = document.getElementById('currentBadge');
+  const badgeName = document.getElementById('currentBadgeName');
+  const label = document.getElementById('progressLabel');
+  const count = document.getElementById('progressCount');
+  const fill = document.getElementById('progressFill');
+
+  if(!currentStudent){
+    badge.classList.remove('show');
+    label.textContent = 'Select a student to begin tracking progress';
+    count.textContent = '0 / ' + TOTAL_DAYS + ' days';
+    fill.style.width = '0%';
+    return;
+  }
+
+  badge.classList.add('show');
+  badgeName.textContent = currentStudent;
+
+  const record = getStudentRecord(currentStudent);
+  const done = Object.keys(record.results).length;
+  label.textContent = 'Progress for ' + currentStudent;
+  count.textContent = done + ' / ' + TOTAL_DAYS + ' days';
+  fill.style.width = Math.round((done/TOTAL_DAYS)*100) + '%';
+}
+
+/* =========================================================
+   RENDER: WEEK NAV
+   ========================================================= */
+function renderWeekNav(){
+  const nav = document.getElementById('weekNav');
+  nav.innerHTML = '';
+
+  const record = currentStudent ? getStudentRecord(currentStudent) : {results:{}};
+  const totalDone = Object.keys(record.results).length;
+
+  WEEKS.forEach((w, idx)=>{
+    const doneInWeek = w.days.filter((d,di)=> record.results[globalDayId(idx,di)]).length;
+    const btn = document.createElement('button');
+    btn.className = 'week-tab' + (activeWeek===idx ? ' active':'');
+    btn.innerHTML = '<span class="wt-num">Week ' + (idx+1) + '</span>' + shortTitle(w.title) +
+      (doneInWeek===5 ? '<span class="wt-check">✓</span>' : '');
+    btn.onclick = ()=>{ activeWeek = idx; renderAll(); };
+    nav.appendChild(btn);
+  });
+
+  const reportBtn = document.createElement('button');
+  const unlocked = totalDone === TOTAL_DAYS;
+  reportBtn.className = 'week-tab report-tab' + (activeWeek==='report' ? ' active':'') + (!unlocked ? ' locked':'');
+  reportBtn.innerHTML = '<span class="wt-num">' + (unlocked ? 'Unlocked' : 'Locked 🔒') + '</span>Final Report';
+  reportBtn.onclick = ()=>{ if(unlocked){ activeWeek = 'report'; renderAll(); } };
+  nav.appendChild(reportBtn);
+}
+function shortTitle(t){
+  return t.length > 26 ? t.slice(0,24) + '…' : t;
+}
+
+/* =========================================================
+   RENDER: WEEK PANEL (days + quizzes)
+   ========================================================= */
+function renderWeekPanel(){
+  const panel = document.getElementById('weekPanel');
+
+  if(activeWeek === 'report'){
+    renderFinalReport(panel);
+    return;
+  }
+
+  const w = WEEKS[activeWeek];
+  const record = currentStudent ? getStudentRecord(currentStudent) : {results:{}};
+  const doneInWeek = w.days.filter((d,di)=> record.results[globalDayId(activeWeek,di)]).length;
+
+  let html = '';
+  html += '<div class="week-panel-head">';
+  html += '  <div><div class="week-eyebrow">Week ' + (activeWeek+1) + ' of 6</div>';
+  html += '  <div class="week-title">' + w.title + '</div>';
+  html += '  <p class="week-goal">' + w.goal + '</p></div>';
+  html += '  <div class="week-progress-pill">' + doneInWeek + ' / 5 days completed</div>';
+  html += '</div>';
+
+  if(!currentStudent){
+    html += '<div class="empty-state"><div class="es-emoji">🔒</div><h3>Enter your name above to start</h3><p>Type your name in the Student Name field and click "Start / Switch" to unlock the daily quizzes and track your progress.</p></div>';
+    panel.innerHTML = html;
+    return;
+  }
+
+  html += '<div class="day-list">';
+  w.days.forEach((day, di)=>{
+    const gId = globalDayId(activeWeek, di);
+    const result = record.results[gId];
+    const isOpen = !!openDays[gId];
+    html += renderDayItem(w, day, di, gId, result, isOpen);
+  });
+  html += '</div>';
+
+  html += '<div class="deliverable-box"><div class="db-icon">📦</div><div><h4>Week ' + (activeWeek+1) + ' Deliverable</h4><p>' + w.deliverable + '</p></div></div>';
+
+  panel.innerHTML = html;
+  attachDayHandlers();
+}
+
+function renderDayItem(w, day, di, gId, result, isOpen){
+  let html = '<div class="day-item ' + (result ? 'completed' : '') + ' ' + (isOpen ? 'open' : '') + '" data-day="' + gId + '">';
+  html += '  <button class="day-header" data-toggle="' + gId + '">';
+  html += '    <div class="day-header-left">';
+  html += '      <div class="day-badge">D' + (di+1) + '</div>';
+  html += '      <div><div class="day-title-text">' + day.title + '</div><div class="day-subtle">Day ' + gId + ' of ' + TOTAL_DAYS + '</div></div>';
+  html += '    </div>';
+  html += '    <div style="display:flex;align-items:center;gap:10px;">';
+  html += '      <span class="day-status ' + (result ? 'done' : 'pending') + '">' + (result ? ('Score ' + result.score + '/5') : 'Not started') + '</span>';
+  html += '      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  html += '    </div>';
+  html += '  </button>';
+  html += '  <div class="day-body" id="body-' + gId + '">';
+  html += '    <div class="day-body-inner">';
+  html += '      <ul class="goal-list">' + day.goals.map(g=>'<li>'+g+'</li>').join('') + '</ul>';
+  if(day.code){
+    html += '      <div class="code-lang">' + day.code.lang + '</div>';
+    html += '      <pre class="code-block"><code>' + escapeHtml(day.code.content) + '</code></pre>';
+  }
+  html += renderQuiz(day, gId, result);
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+  return html;
+}
+
+function renderQuiz(day, gId, result){
+  let html = '<div class="quiz-box">';
+  html += '<div class="quiz-title">📝 Knowledge Check — 5 Questions</div>';
+
+  day.questions.forEach((q, qi)=>{
+    const locked = !!result;
+    const selected = locked ? result.answers[qi] : null;
+    html += '<div class="q-block ' + (locked ? 'locked':'') + '">';
+    html += '  <div class="q-text">' + (qi+1) + '. ' + q.q + '</div>';
+    html += '  <div class="q-options">';
+    q.options.forEach((opt, oi)=>{
+      let cls = 'q-option';
+      if(locked){
+        if(oi === q.correct) cls += ' correct-ans';
+        else if(oi === selected && selected !== q.correct) cls += ' wrong-ans';
+      }
+      const checked = (locked && oi === selected) ? 'checked' : '';
+      const disabled = locked ? 'disabled' : '';
+      html += '    <label class="' + cls + '">';
+      html += '      <input type="radio" name="q_' + gId + '_' + qi + '" value="' + oi + '" ' + checked + ' ' + disabled + '/>';
+      html += '      <span>' + opt + '</span>';
+      html += '    </label>';
+    });
+    html += '  </div>';
+    html += '</div>';
+  });
+
+  html += '<div class="quiz-actions">';
+  if(result){
+    const cls = result.score >= 4 ? 'good' : (result.score >= 3 ? 'mid' : 'low');
+    html += '<div class="quiz-result show ' + cls + '">✔ Submitted — Score: ' + result.score + ' / 5</div>';
+    html += '<span class="quiz-note">Answers are locked and cannot be changed.</span>';
+  } else {
+    html += '<button class="btn btn-primary" data-submit="' + gId + '">Submit Answers</button>';
+    html += '<span class="quiz-note">Answer all 5 questions, then submit to lock in your score.</span>';
+  }
+  html += '</div>';
+  html += '</div>';
+  return html;
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* =========================================================
+   EVENT HANDLERS (DAY TOGGLE + QUIZ SUBMIT)
+   ========================================================= */
+function attachDayHandlers(){
+  document.querySelectorAll('[data-toggle]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-toggle');
+      openDays[id] = !openDays[id];
+      const body = document.getElementById('body-' + id);
+      const item = document.querySelector('.day-item[data-day="' + id + '"]');
+      if(openDays[id]){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      } else {
+        item.classList.remove('open');
+        body.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-submit]').forEach(btn=>{
+    btn.addEventListener('click', ()=> submitQuiz(btn.getAttribute('data-submit')));
+  });
+
+  // restore open state max-heights (in case re-render kept a day open)
+  Object.keys(openDays).forEach(id=>{
+    if(openDays[id]){
+      const body = document.getElementById('body-' + id);
+      if(body) body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+}
+
+function submitQuiz(gId){
+  const w = WEEKS[activeWeek];
+  const di = gId - (activeWeek*5) - 1;
+  const day = w.days[di];
+
+  const answers = [];
+  for(let qi=0; qi<day.questions.length; qi++){
+    const selectedInput = document.querySelector('input[name="q_' + gId + '_' + qi + '"]:checked');
+    if(!selectedInput){
+      alert('Please answer all 5 questions before submitting.');
+      return;
+    }
+    answers.push(parseInt(selectedInput.value,10));
+  }
+
+  let score = 0;
+  answers.forEach((a,i)=>{ if(a === day.questions[i].correct) score++; });
+
+  const record = getStudentRecord(currentStudent);
+  record.results[gId] = { score, answers, submittedAt: new Date().toISOString() };
+  saveStudentRecord(currentStudent, record);
+
+  openDays[gId] = true;
+  renderAll();
+}
+
+/* =========================================================
+   FINAL REPORT
+   ========================================================= */
+function renderFinalReport(panel){
+  const record = getStudentRecord(currentStudent);
+  const totalDone = Object.keys(record.results).length;
+  let totalScore = 0, totalMax = 0;
+  const weekSummaries = [];
+
+  let rows = '';
+  WEEKS.forEach((w, wi)=>{
+    let weekScore = 0, weekMax = 0;
+    w.days.forEach((day, di)=>{
+      const gId = globalDayId(wi, di);
+      const res = record.results[gId];
+      const s = res ? res.score : 0;
+      weekScore += s; weekMax += 5;
+      totalScore += s; totalMax += 5;
+      const pillCls = s>=4 ? 'hi' : (s>=3 ? 'mid' : 'lo');
+      rows += '<tr><td>Day ' + gId + '</td><td>Week ' + (wi+1) + '</td><td>' + day.title + '</td><td><span class="score-pill ' + pillCls + '">' + s + ' / 5</span></td></tr>';
+    });
+    weekSummaries.push({title:w.title, score:weekScore, max:weekMax});
+    rows += '<tr class="week-sum-row"><td colspan="3">Week ' + (wi+1) + ' Total — ' + w.title + '</td><td>' + weekScore + ' / ' + weekMax + '</td></tr>';
+  });
+
+  const pct = totalMax ? Math.round((totalScore/totalMax)*100) : 0;
+
+  let html = '';
+  html += '<div class="report-head">';
+  html += '  <div><div class="week-eyebrow">Final Program Report</div>';
+  html += '  <div class="week-title">Co-op Completion Summary — ' + currentStudent + '</div>';
+  html += '  <p class="week-goal">All 6 weeks and 30 training days of the BMS Co-op program have been completed. Below is the full performance breakdown.</p></div>';
+  html += '  <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">';
+  html += '    <button class="btn btn-outline" id="sendReportBtn">📨 Send Report to Supervisor</button>';
+  html += '    <button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save as PDF</button>';
+  html += '  </div>';
+  html += '</div>';
+  html += '<div class="no-print" id="sendReportStatus" style="margin-bottom:16px;"></div>';
+
+  html += '<div class="report-stats">';
+  html += '  <div class="stat-card"><div class="stat-num">' + totalDone + ' / ' + TOTAL_DAYS + '</div><div class="stat-label">Days Completed</div></div>';
+  html += '  <div class="stat-card"><div class="stat-num">' + totalScore + ' / ' + totalMax + '</div><div class="stat-label">Total Points</div></div>';
+  html += '  <div class="stat-card"><div class="stat-num">' + pct + '%</div><div class="stat-label">Overall Score</div></div>';
+  html += '  <div class="stat-card"><div class="stat-num">6 / 6</div><div class="stat-label">Weeks Finished</div></div>';
+  html += '</div>';
+
+  html += '<table class="report-table"><thead><tr><th>Day</th><th>Week</th><th>Topic</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+  panel.innerHTML = html;
+
+  const reportPayload = {
+    name: currentStudent,
+    daysDone: totalDone,
+    totalScore: totalScore,
+    percentage: pct,
+    weeks: weekSummaries.map(w=> w.score + '/' + w.max)
+  };
+
+  const statusEl = document.getElementById('sendReportStatus');
+  function showStatus(msg, ok){
+    statusEl.innerHTML = '<span style="font-size:13px; font-weight:700; padding:8px 14px; border-radius:8px; display:inline-block; background:' +
+      (ok ? 'var(--green-100); color:var(--green-600)' : 'var(--amber-100); color:var(--amber-600)') + ';">' + msg + '</span>';
+  }
+
+  if(!GOOGLE_FORM.actionUrl){
+    showStatus('⚠️ Google Form not connected yet — reports are only saved locally on this device.', false);
+  } else if(record.reportSent){
+    showStatus('✅ This report was already sent to the supervisor’s Google Form.', true);
+  }
+
+  document.getElementById('sendReportBtn').addEventListener('click', ()=>{
+    if(!GOOGLE_FORM.actionUrl){
+      showStatus('⚠️ Google Form is not configured. Ask your supervisor to add the form link in the code.', false);
+      return;
+    }
+    showStatus('⏳ Sending report…', true);
+    sendReportToGoogleForm(reportPayload).then(res=>{
+      if(res.sent){
+        record.reportSent = true;
+        saveStudentRecord(currentStudent, record);
+        showStatus('✅ Report sent successfully to the supervisor’s Google Form.', true);
+      } else {
+        showStatus('❌ Could not send the report. Check your internet connection and try again.', false);
+      }
+    });
+  });
+
+  // Auto-send once, silently, the first time the report unlocks
+  if(GOOGLE_FORM.actionUrl && !record.reportSent){
+    sendReportToGoogleForm(reportPayload).then(res=>{
+      if(res.sent){
+        record.reportSent = true;
+        saveStudentRecord(currentStudent, record);
+        showStatus('✅ Report sent automatically to the supervisor’s Google Form.', true);
+      }
+    });
+  }
+}
+
+/* =========================================================
+   MASTER RENDER
+   ========================================================= */
+function renderAll(){
+  renderTopControls();
+  renderWeekNav();
+  renderWeekPanel();
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  const savedCurrent = localStorage.getItem(CURRENT_KEY);
+  if(savedCurrent){
+    currentStudent = savedCurrent;
+    document.getElementById('studentName').value = savedCurrent;
+  }
+
+  document.getElementById('startBtn').addEventListener('click', ()=>{
+    const name = document.getElementById('studentName').value.trim();
+    if(!name){ alert('Please enter your name to start.'); return; }
+    currentStudent = name;
+    localStorage.setItem(CURRENT_KEY, name);
+    getStudentRecord(name); // ensures record exists
+    activeWeek = 0;
+    openDays = {};
+    renderAll();
+  });
+
+  document.getElementById('studentName').addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') document.getElementById('startBtn').click();
+  });
+
+  renderAll();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

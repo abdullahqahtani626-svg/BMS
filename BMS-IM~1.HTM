@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMS Co-op | Step-by-Step Implementation Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0b1220;
+    --navy-900:#0f172a;
+    --navy-800:#16223b;
+    --navy-700:#1e2b48;
+    --slate-600:#475569;
+    --slate-500:#64748b;
+    --slate-300:#cbd5e1;
+    --slate-200:#e2e8f0;
+    --slate-100:#f1f5f9;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --teal-600:#0d9488;
+    --teal-500:#14b8a6;
+    --teal-100:#ccfbf1;
+    --blue-600:#2563eb;
+    --blue-100:#dbeafe;
+    --amber-600:#d97706;
+    --amber-100:#fef3c7;
+    --red-600:#dc2626;
+    --red-100:#fee2e2;
+    --green-600:#16a34a;
+    --green-100:#dcfce7;
+    --radius-md:10px;
+    --radius-lg:16px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,0.06), 0 1px 1px rgba(15,23,42,0.04);
+    --shadow-md:0 8px 24px -8px rgba(15,23,42,0.18);
+    --font-head:'Manrope', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--navy-900);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--font-head); margin:0; color:var(--navy-900); letter-spacing:-0.01em;}
+  p{margin:0;}
+  button{font-family:inherit; cursor:pointer;}
+  ul,ol{margin:0; padding:0;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 15% -10%, rgba(20,184,166,0.35), transparent 60%),
+      radial-gradient(900px 400px at 90% 0%, rgba(59,130,246,0.30), transparent 55%),
+      linear-gradient(160deg, var(--navy-950), var(--navy-900) 55%, var(--navy-800));
+    color:#fff;
+    padding:52px 0 40px;
+  }
+  .hero-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    color:var(--teal-100);
+    font-size:12.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{font-size:32px; font-weight:800; color:#fff; max-width:820px;}
+  .hero p.sub{margin-top:14px; max-width:760px; color:#cbd5e1; font-size:15px;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .hero-chip{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.14);
+    color:#e2e8f0; font-size:13px; font-weight:600;
+    padding:8px 14px; border-radius:10px;
+  }
+
+  .week-nav-wrap{margin-top:-22px; position:relative; z-index:2;}
+  .week-nav{
+    display:flex; gap:8px; flex-wrap:wrap; padding:8px;
+    background:#fff; border:1px solid var(--slate-200); border-radius:14px;
+    box-shadow:var(--shadow-md);
+  }
+  .week-tab{
+    flex:1; min-width:120px; background:transparent; border-radius:10px; padding:12px 10px;
+    text-align:center; border:none; color:var(--slate-600); font-weight:700; font-size:13.5px;
+  }
+  .week-tab .wt-num{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; opacity:0.65; margin-bottom:2px;}
+  .week-tab.active{background:var(--navy-900); color:#fff;}
+  .week-tab:not(.active):hover{background:var(--slate-100);}
+
+  main.content-area{padding:34px 0 80px;}
+  .week-panel{
+    background:var(--card); border:1px solid var(--slate-200); border-radius:var(--radius-lg);
+    padding:30px 30px 26px; box-shadow:var(--shadow-sm);
+  }
+  .week-eyebrow{color:var(--teal-600); font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+  .week-title{font-size:22px; font-weight:800;}
+
+  .day-list{margin-top:22px; display:flex; flex-direction:column; gap:12px;}
+  .day-item{border:1.5px solid var(--slate-200); border-radius:var(--radius-md); overflow:hidden; background:#fff;}
+  .day-header{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:16px 18px; background:var(--slate-100); border:none; text-align:left;
+  }
+  .day-header-left{display:flex; align-items:center; gap:12px;}
+  .day-badge{
+    width:34px; height:34px; border-radius:9px; background:var(--navy-900); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13.5px; flex-shrink:0;
+  }
+  .day-title-text{font-weight:700; font-size:15px; color:var(--navy-900);}
+  .day-subtle{font-size:12px; color:var(--slate-500); font-weight:500; margin-top:2px;}
+  .chevron{transition:transform .2s ease; color:var(--slate-500); flex-shrink:0;}
+  .day-item.open .chevron{transform:rotate(180deg);}
+  .day-body{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .day-body-inner{padding:22px 22px 26px;}
+
+  .goal-line{
+    font-size:14.5px; font-weight:600; color:var(--navy-900); background:var(--teal-100);
+    padding:12px 16px; border-radius:10px; margin-bottom:18px; border-left:4px solid var(--teal-600);
+  }
+
+  .steps-title, .code-group-title, .note-title, .checkpoint-title{
+    font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--slate-500); margin:22px 0 10px;
+  }
+  .steps-title:first-of-type{margin-top:0;}
+
+  .step-list{list-style:none; counter-reset:step-counter;}
+  .step-list li{
+    counter-increment:step-counter;
+    position:relative; padding:10px 0 10px 38px; font-size:14px; color:var(--navy-900);
+    border-bottom:1px dashed var(--slate-200);
+  }
+  .step-list li:last-child{border-bottom:none;}
+  .step-list li::before{
+    content:counter(step-counter);
+    position:absolute; left:0; top:8px; width:24px; height:24px; border-radius:7px;
+    background:var(--navy-900); color:#fff; font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-list code{
+    background:var(--slate-100); border:1px solid var(--slate-200); border-radius:5px;
+    padding:1px 6px; font-family:var(--font-mono); font-size:12.5px; color:var(--teal-600);
+  }
+
+  .code-block-wrap{
+    position:relative; margin-bottom:16px; border-radius:10px; overflow:hidden;
+    border:1px solid var(--navy-700);
+  }
+  .code-block-head{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--navy-800); padding:8px 14px;
+  }
+  .code-filename{font-family:var(--font-mono); font-size:12px; color:var(--teal-100); font-weight:600;}
+  .copy-btn{
+    background:rgba(255,255,255,0.1); color:#e2e8f0; border:1px solid rgba(255,255,255,0.18);
+    border-radius:6px; padding:5px 11px; font-size:11.5px; font-weight:700;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,0.18);}
+  .copy-btn.copied{background:var(--teal-600); border-color:var(--teal-600); color:#fff;}
+  .code-block{
+    background:var(--navy-950); color:#e2e8f0; padding:16px 18px; overflow-x:auto;
+    font-family:var(--font-mono); font-size:12.6px; line-height:1.7; margin:0;
+    user-select:text; -webkit-user-select:text;
+  }
+
+  .note-box, .checkpoint-box{
+    border-radius:10px; padding:14px 16px; margin-top:6px; margin-bottom:6px; display:flex; gap:12px; align-items:flex-start;
+  }
+  .note-box{background:var(--amber-100); border:1px solid #fde68a;}
+  .checkpoint-box{background:var(--green-100); border:1px solid #bbf7d0;}
+  .box-icon{font-size:18px; flex-shrink:0; line-height:1.4;}
+  .box-text{font-size:13.8px; color:var(--navy-900); font-weight:500;}
+  .note-title{color:#92400e; margin:0 0 4px;}
+  .checkpoint-title{color:#166534; margin:0 0 4px;}
+
+  footer{padding:30px 0 50px; text-align:center; color:var(--slate-500); font-size:12.5px;}
+
+  @media (max-width: 720px){
+    .hero h1{font-size:24px;}
+    .week-tab{min-width:90px; font-size:12px;}
+    .week-panel{padding:22px 18px;}
+    .day-body-inner{padding:18px 16px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-tag">● Implementation Guide — Companion to the 6-Week Plan</span>
+    <h1>BMS Co-op: Step-by-Step Build Guide</h1>
+    <p class="sub">A hands-on, no-supervision-needed walkthrough for building the Centralized Building Management System: exactly what to click, what to type, what to save, and how to confirm each day worked — for all 30 training days.</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎨 Figma</span>
+      <span class="hero-chip">🖥️ HTML / CSS / JavaScript</span>
+      <span class="hero-chip">🔗 Backend / API (Node.js)</span>
+      <span class="hero-chip">🐍 Python + Machine Learning</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="week-nav-wrap">
+    <nav class="week-nav" id="weekNav"></nav>
+  </div>
+</div>
+
+<main class="content-area">
+  <div class="wrap">
+    <div class="week-panel" id="weekPanel"></div>
+  </div>
+</main>
+
+<footer>BMS Co-op Implementation Guide · 6 Weeks · 30 Days · Companion file to the Training Plan · Offline-ready single HTML file</footer>
+
+<script>
+/* =========================================================
+   GUIDE DATA MODEL
+   ========================================================= */
+const GUIDE = [
+{
+  title:"Understanding Scope & System Requirements",
+  days:[
+    {
+      title:"Introduction to BMS & Project Kickoff",
+      goal:"Understand the BMS project brief and set up your shared project workspace.",
+      steps:[
+        "Open a blank Google Doc (or Microsoft Word) and title it \"BMS Co-op Project Glossary\".",
+        "At the top, paste the full project description: Centralized Building Management System (BMS) for live monitoring and data analytics to optimize energy consumption, enhance efficiency, ensure safety, enable predictive maintenance, and simplify resource and operational management.",
+        "Create a table with 2 columns: Term and Definition. Add these starter terms and write a one-sentence definition for each: BMS, HVAC, IoT sensor, Dashboard, API, Anomaly detection, Predictive maintenance, kWh.",
+        "Create a section titled Project Goals and list the 5 goals from the brief as bullet points (energy optimization, efficiency, safety, predictive maintenance, resource management).",
+        "Create a section titled Tech Stack and list: Figma (design), HTML/CSS/JavaScript (dashboard), Backend/API (data layer), Python (analytics and machine learning).",
+        "Create a section titled Stakeholders and list at least 4 people who would use this system (Facility Manager, Maintenance Technician, Energy Manager, Tenant), with one sentence on what each cares about.",
+        "Save the document as BMS_Project_Glossary inside your Co-op folder."
+      ],
+      code:null,
+      note:"Do not skip the glossary — you will refer back to terms like anomaly and API constantly starting in Week 3.",
+      checkpoint:"You have one saved document with 4 sections (Glossary, Goals, Tech Stack, Stakeholders) and at least 8 defined terms."
+    },
+    {
+      title:"Stakeholder & User Requirements Analysis",
+      goal:"Turn stakeholder needs into a prioritized, written requirements list.",
+      steps:[
+        "Open a new spreadsheet (Google Sheets or Excel) named BMS_Requirements.",
+        "Create these column headers: ID, Requirement, Type, Stakeholder, Priority.",
+        "In a separate tab or below the sheet, write 3 short personas: a Facility Manager who needs a fast overview of energy usage and alerts, a Maintenance Technician who needs to know which equipment needs attention soonest, and a Tenant who wants to check the comfort status of their floor.",
+        "For each persona, write 2 to 3 pain points describing their current frustration.",
+        "Convert each pain point into one requirement row, for example: ID R1, Requirement \"System shall display a single dashboard summarizing energy, temperature, and alerts\", Type Functional, Stakeholder Facility Manager, Priority Must.",
+        "Add at least 10 requirement rows total, mixing Functional (what the system does) and Non-Functional (how it performs, e.g. dashboard shall load within 2 seconds).",
+        "Use conditional formatting to color rows by Priority: red for Must, yellow for Should, green for Could.",
+        "Save the sheet inside your Co-op folder."
+      ],
+      code:null,
+      note:"A common mistake is writing vague requirements like the system should be good. Always write requirements that can be checked yes or no.",
+      checkpoint:"Your sheet has at least 10 requirements, each with a Type, Stakeholder, and Priority, and color-coded by priority."
+    },
+    {
+      title:"System Architecture Overview",
+      goal:"Draw a clear diagram of how data will move from sensors to the dashboard.",
+      steps:[
+        "Open Figma (or a free tool such as app.diagrams.net) and create a new file named BMS_Architecture_Diagram.",
+        "Draw 4 rectangular boxes from left to right: Sensors / IoT Devices, Backend / API Layer, Database, Dashboard (Web).",
+        "Draw a 5th box below Backend / API Layer labeled Python Analytics Engine, and connect it with a double-headed arrow to the Backend box.",
+        "Draw arrows from Sensors to Backend, Backend to Database, Database back to Backend, and Backend to Dashboard.",
+        "Label each arrow with the type of data flowing along it, for example raw readings (JSON), stored readings, or processed data and alerts.",
+        "Add a short text note under each box describing its responsibility in one line.",
+        "Export the diagram as a PNG (File > Export) and save it as architecture-diagram.png in your project folder."
+      ],
+      code:null,
+      note:"Keep the diagram simple. Four or five boxes is enough for stakeholders to understand it at a glance.",
+      checkpoint:"You have one exported PNG showing Sensors, Backend/API, Database, and Dashboard, with the Python analytics engine connected to the backend."
+    },
+    {
+      title:"Data Requirements & Sensor Types",
+      goal:"Define exactly which data fields your system will track before designing or coding anything.",
+      steps:[
+        "Open a new sheet tab called Sensor_Data_Dictionary (can be a tab inside your existing Requirements sheet).",
+        "Create these columns: Sensor/Field Name, Unit, Typical Range, Update Frequency, Dashboard Widget, JSON Key.",
+        "Add a row for Temperature (unit C, range 18 to 28, every 30 seconds, Gauge widget).",
+        "Add a row for Humidity (unit percent, range 30 to 70, every 30 seconds, Gauge widget).",
+        "Add a row for Energy Consumption (unit kWh, range 0 to 500, every 1 minute, Line chart widget).",
+        "Add a row for Occupancy Count (unit people, range 0 to 200, every 1 minute, Number card widget).",
+        "Add a row for HVAC Status (On/Off, updates on change, Status badge widget).",
+        "Add a row for Smoke/Fire Alarm (Boolean, updates on trigger, Critical alert banner widget).",
+        "In the JSON Key column, write the exact field name you will use in code for each row: temperature, humidity, energyKwh, occupancyCount, hvacStatus, alarmActive.",
+        "Save the sheet."
+      ],
+      code:null,
+      note:"Whatever field names you choose today, such as energyKwh, use the exact same spelling and capitalization in every file for the rest of the program. Mismatched names are the most common cause of data not appearing later.",
+      checkpoint:"You have a finalized data dictionary with at least 6 sensor fields, each with a unit, range, frequency, widget type, and exact JSON key name."
+    },
+    {
+      title:"Requirements Documentation & Wireframe Sketches",
+      goal:"Combine everything from Week 1 into one final requirements document and a rough wireframe.",
+      steps:[
+        "Open a new document named BMS_Requirements_Specification_v1.",
+        "Copy in the project description, the goals list, the tech stack, the persona list, the full requirements table, and the sensor data dictionary.",
+        "Add a section titled Acceptance Criteria for Week 1 with 3 checklist items: requirements document reviewed, architecture diagram completed, and data dictionary finalized.",
+        "On paper or in Figma, sketch 3 areas representing the dashboard: a top bar, a left sidebar with menu items (Dashboard, Alerts, Reports, Settings), and a main content grid with 4 placeholder widget boxes.",
+        "Take a photo of your sketch (or screenshot the Figma version) and insert it under a new heading called Low-Fidelity Wireframe.",
+        "Re-read the whole document once from top to bottom and fix any typos or unclear sentences.",
+        "Share the document with your mentor or supervisor for review.",
+        "Save this as your official Week 1 deliverable."
+      ],
+      code:null,
+      note:"Keep this document updated if requirements ever change later — it is your single source of truth for why each feature exists.",
+      checkpoint:"You have one complete, saved Requirements Specification document containing all Week 1 outputs plus a wireframe sketch image."
+    }
+  ]
+},
+{
+  title:"Designing the Dashboard in Figma",
+  days:[
+    {
+      title:"Figma Basics & Design System Setup",
+      goal:"Set up a Figma file with a reusable design system: colors, type, spacing, and components.",
+      steps:[
+        "Go to figma.com and sign in, creating a free account if needed.",
+        "Click New design file and rename it BMS Dashboard Design System.",
+        "Create a new Frame (press F) sized Desktop (1440 by 1024) and rename its layer to Style Guide.",
+        "Inside this frame, draw 6 small rectangles (press R), about 100 by 100 pixels, one per color: Primary (deep navy, around #0F172A), Accent (teal, around #0D9488), Success (#16A34A), Warning (#D97706), Danger (#DC2626), Background (#F1F5F9). Set each fill using the color picker on the right panel and label each with a text box underneath.",
+        "To save each color for reuse, select the rectangle, click the fill swatch, click the 4-dot Styles icon, then click the plus button and name the style clearly, for example BMS/Primary.",
+        "Add a Typography section: create 4 text layers using the Text tool (T) called Heading 1 (24px bold), Heading 2 (18px bold), Body (14px regular), and Caption (12px regular), all using one font family such as Inter. Save each as a Text Style the same way you saved colors.",
+        "Add a Spacing note listing your spacing scale: 4, 8, 16, 24, and 32 pixels.",
+        "Draw one sample Button (a rounded rectangle with text inside), select both shapes, then right-click and choose Create Component. Rename it Button/Primary.",
+        "Draw one sample Card (a white rectangle with a soft drop shadow added via the Effects panel), and turn it into a component named Card/Widget.",
+        "Organize your layers panel by grouping items under clearly named groups: Colors, Typography, Spacing, Components."
+      ],
+      code:null,
+      note:"Do not skip creating Color Styles and Components. If you only draw shapes without saving them as styles or components, you will end up re-picking the same colors dozens of times over the next two weeks.",
+      checkpoint:"Your Figma file has one frame containing 6 saved color styles, 4 saved text styles, and 2 reusable components (Button, Card) visible in the Assets panel."
+    },
+    {
+      title:"Wireframing Dashboard Layout",
+      goal:"Lay out the dashboard's overall structure using simple gray placeholder boxes.",
+      steps:[
+        "In the same Figma file, create a new Frame named Wireframe Dashboard, sized 1440 by 1024.",
+        "Draw a gray rectangle across the full top of the frame, 64 pixels tall, as your Top Bar. Add placeholder text BMS Dashboard on the left and a circle avatar placeholder on the right.",
+        "Draw a gray rectangle down the left side, 240 pixels wide, spanning the remaining height, as your Sidebar. Add 4 stacked text placeholders: Dashboard, Alerts, Reports, Settings.",
+        "Select the remaining main area and apply a Layout Grid from the right panel (Columns, 12 columns, 24px gutter).",
+        "Draw 4 equal gray rectangles across the top row of the main area for: Energy Usage, Temperature, Occupancy, and Active Alerts.",
+        "Below that row, draw one large rectangle spanning the full width as a Trends Chart placeholder.",
+        "Label every placeholder box with a text layer describing its purpose.",
+        "Align the Sidebar, Top Bar, and widget placeholders using Figma's alignment tools so nothing looks crooked.",
+        "Share the wireframe with a mentor or friend and ask if they can tell what each area is for just by looking at it; add their feedback as a Figma comment (press C, click on the canvas)."
+      ],
+      code:null,
+      note:"Wireframes should stay gray and undecorated on purpose, so feedback focuses on layout rather than colors.",
+      checkpoint:"You have one wireframe frame with a top bar, a sidebar with 4 menu items, 4 widget placeholders, and 1 chart placeholder, all aligned to a 12-column grid."
+    },
+    {
+      title:"High-Fidelity Mockups — Main Dashboard",
+      goal:"Turn the wireframe into a polished, final-looking dashboard design using your design system.",
+      steps:[
+        "Duplicate the Wireframe Dashboard frame (select it, then press Ctrl or Cmd+D) and rename the copy Hi-Fi Main Dashboard.",
+        "Replace the gray Top Bar with your Primary color style, and add the BMS name in white using your Heading 2 text style.",
+        "Replace the gray Sidebar with a white background; turn each menu item into an icon placeholder plus text using your Body text style, and highlight the active item (Dashboard) using your Accent color at low opacity.",
+        "Replace each of the 4 widget placeholders with your Card/Widget component from the Assets panel, then customize the content: Energy Usage shows a big number like 340 kWh, Temperature shows 22.5C with a small gauge shape, Occupancy shows 48 people, and Active Alerts shows a number in your Warning or Danger color.",
+        "For the chart placeholder, draw a simple line chart mockup: a light grid background plus a smooth curved line (using the Pen tool, press P) in your Accent color, with a few dashed gridlines and labels.",
+        "Design one Alert Banner component: a rounded rectangle with a red-tinted background and text such as High Temperature Detected, Server Room. Turn it into a component named Alert/Critical.",
+        "Check that every text color has strong contrast against its background.",
+        "Export the whole Hi-Fi Main Dashboard frame as a PNG for later reference."
+      ],
+      code:null,
+      note:"Only use colors from your saved Color Styles from Day 1 — this keeps the whole product visually consistent instead of picking random shades.",
+      checkpoint:"You have one high-fidelity frame that looks like a real product: a colored top bar, a styled sidebar, 4 styled metric cards, one chart mockup, and one alert banner component."
+    },
+    {
+      title:"Additional Dashboard Screens: Alerts, Reports & Settings",
+      goal:"Design 3 more dashboard screens so every navigation item has a matching page.",
+      steps:[
+        "Duplicate your Hi-Fi Main Dashboard frame 3 times and rename them Hi-Fi Alerts, Hi-Fi Reports, and Hi-Fi Settings, keeping the same Top Bar and Sidebar but highlighting a different active menu item on each.",
+        "On the Alerts screen, remove the widget cards and chart, and instead create a list of 5 alert rows, each showing a severity icon, a message, a timestamp, and a small Resolve button.",
+        "On the Reports screen, keep 2 larger chart mockup areas stacked vertically labeled Weekly Energy Trend and Occupancy vs. Time, with a small date-range dropdown shape at the top.",
+        "On the Settings screen, create a simple form with 4 rows, each with a label on the left (Temperature Alert Threshold, Notification Email, Dark Mode, Language) and an input, toggle, or dropdown placeholder on the right.",
+        "Turn every new repeating element (buttons, inputs, list rows) into a Figma Component, the same way you did on Day 1.",
+        "Review all 4 screens side by side and confirm spacing, fonts, and colors match exactly across every screen.",
+        "Export all 4 screens as PNGs into a folder named dashboard-mockups."
+      ],
+      code:null,
+      note:"Consistency across screens matters more than making each one individually fancier — users should feel like they are in the same product on every page.",
+      checkpoint:"You have 4 finished high-fidelity screens (Dashboard, Alerts, Reports, Settings) that share the same top bar, sidebar, colors, and fonts."
+    },
+    {
+      title:"Prototyping & Interaction Flow",
+      goal:"Connect all 4 screens into one clickable prototype that behaves like a real app.",
+      steps:[
+        "In Figma, switch to the Prototype tab in the right panel.",
+        "Click the Sidebar's Alerts item on the Dashboard frame; a blue connection circle appears on its edge.",
+        "Drag from that connection circle to the Hi-Fi Alerts frame, and set Trigger to On Click, Action to Navigate To, and Animation to Smart Animate.",
+        "Repeat this for Reports and Settings on every screen so navigation works from any screen to any other screen.",
+        "On the Dashboard's Active Alerts card, add an interaction: On Click, Navigate To the Hi-Fi Alerts frame, using Smart Animate.",
+        "On the Alerts screen, select a Resolve button and add an interaction navigating back to the Dashboard frame.",
+        "Click the Present button in the top-right corner to open Presentation Mode, and click through Sidebar, Alerts, Reports, Settings, and back to Dashboard to confirm every link works.",
+        "Use the Comment tool (press C) to leave 2 or 3 self-review notes directly on the prototype.",
+        "Click Share in the top-right corner, copy the prototype link, and paste it into your BMS_Requirements_Specification document under a new section called Design Links."
+      ],
+      code:null,
+      note:"If a click does not navigate anywhere in Presentation Mode, return to the Prototype tab and check that the connection was dragged from the exact element you are clicking, not a layer behind it.",
+      checkpoint:"In Presentation Mode you can click through all 4 screens using the sidebar without getting stuck, and the Dashboard's Alerts card correctly jumps to the Alerts screen."
+    }
+  ]
+},
+{
+  title:"Building the Live Dashboard (HTML/CSS/JS)",
+  days:[
+    {
+      title:"HTML Structure & Layout",
+      goal:"Build the semantic HTML skeleton for the live dashboard, matching your Figma layout.",
+      steps:[
+        "Create a new folder on your computer named bms-dashboard.",
+        "Inside it, create 3 empty files: index.html, styles.css, script.js.",
+        "Open the folder in a code editor such as VS Code (free at code.visualstudio.com).",
+        "Open index.html and type in the full code shown below.",
+        "Save the file.",
+        "In VS Code, install the Live Server extension from the Extensions panel on the left, then search for Live Server and click Install.",
+        "Right-click index.html in the file explorer and choose Open with Live Server; this opens your page in the browser and refreshes automatically whenever you save.",
+        "Confirm you see plain, unstyled text and boxes matching the structure — it will look unpolished until Day 2's CSS is added, and that is expected."
+      ],
+      code:[
+        {lang:"HTML", filename:"index.html", content:"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>BMS Dashboard</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n\n  <!-- Top bar: shows the app name -->\n  <header class=\"topbar\">\n    <h1>BMS Dashboard</h1>\n  </header>\n\n  <!-- Sidebar: main navigation -->\n  <nav class=\"sidebar\">\n    <ul>\n      <li class=\"active\"><a href=\"#\">Dashboard</a></li>\n      <li><a href=\"#\">Alerts</a></li>\n      <li><a href=\"#\">Reports</a></li>\n      <li><a href=\"#\">Settings</a></li>\n    </ul>\n  </nav>\n\n  <!-- Main content area -->\n  <main class=\"content\">\n    <section class=\"widgets\">\n      <div class=\"widget-card\">\n        <p class=\"widget-label\">Energy Usage</p>\n        <p class=\"widget-value\" id=\"energy-value\">-- kWh</p>\n      </div>\n      <div class=\"widget-card\">\n        <p class=\"widget-label\">Temperature</p>\n        <p class=\"widget-value\" id=\"temp-value\">--C</p>\n      </div>\n      <div class=\"widget-card\">\n        <p class=\"widget-label\">Occupancy</p>\n        <p class=\"widget-value\" id=\"occupancy-value\">-- people</p>\n      </div>\n      <div class=\"widget-card\">\n        <p class=\"widget-label\">Active Alerts</p>\n        <p class=\"widget-value\" id=\"alerts-value\">0</p>\n      </div>\n    </section>\n\n    <section class=\"chart-section\">\n      <h2>Energy Trend</h2>\n      <canvas id=\"energyChart\" width=\"800\" height=\"200\"></canvas>\n    </section>\n\n    <!-- Alerts will be added here dynamically by JavaScript -->\n    <section id=\"alert-container\"></section>\n  </main>\n\n  <script src=\"script.js\"><\/script>\n</body>\n</html>"}
+      ],
+      note:"The id attributes such as energy-value and temp-value must match exactly what you use in script.js on Day 3. A single typo here means JavaScript will not find the element.",
+      checkpoint:"Live Server opens your page at a localhost address, and you see unstyled text: the BMS Dashboard heading, 4 sidebar links, 4 widget labels, and an empty canvas, with no errors in the browser console (press F12 to check)."
+    },
+    {
+      title:"CSS Styling & Responsive Design",
+      goal:"Style the dashboard to visually match your Figma design and make it responsive.",
+      steps:[
+        "Open styles.css in VS Code.",
+        "Copy in the full CSS code shown below, which uses your Figma color palette as CSS variables.",
+        "Save the file and check Live Server; the page should now look like a real dashboard with a dark top bar, a sidebar with a highlighted active link, and 4 styled cards.",
+        "Resize your browser window narrower, or open Chrome DevTools (F12) and toggle Device Toolbar to preview mobile view; the sidebar should disappear below 768px width.",
+        "Adjust any spacing that looks off directly in styles.css and re-save to see the change live."
+      ],
+      code:[
+        {lang:"CSS", filename:"styles.css", content:":root {\n  --color-primary: #0F172A;\n  --color-accent: #0D9488;\n  --color-success: #16A34A;\n  --color-warning: #D97706;\n  --color-danger: #DC2626;\n  --color-bg: #F1F5F9;\n  --color-card: #FFFFFF;\n  --color-text: #0F172A;\n  --space-sm: 8px;\n  --space-md: 16px;\n  --space-lg: 24px;\n}\n\n* { box-sizing: border-box; margin: 0; padding: 0; }\n\nbody {\n  font-family: Arial, sans-serif;\n  background: var(--color-bg);\n  color: var(--color-text);\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-rows: 64px 1fr;\n  grid-template-areas:\n    \"topbar topbar\"\n    \"sidebar content\";\n  min-height: 100vh;\n}\n\n.topbar {\n  grid-area: topbar;\n  background: var(--color-primary);\n  color: white;\n  display: flex;\n  align-items: center;\n  padding: 0 var(--space-lg);\n}\n\n.sidebar {\n  grid-area: sidebar;\n  background: white;\n  padding: var(--space-lg) 0;\n}\n\n.sidebar ul { list-style: none; }\n\n.sidebar li a {\n  display: block;\n  padding: var(--space-md) var(--space-lg);\n  color: var(--color-text);\n  text-decoration: none;\n}\n\n.sidebar li.active a {\n  background: rgba(13, 148, 136, 0.12);\n  color: var(--color-accent);\n  font-weight: bold;\n  border-right: 3px solid var(--color-accent);\n}\n\n.content {\n  grid-area: content;\n  padding: var(--space-lg);\n}\n\n.widgets {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: var(--space-md);\n  margin-bottom: var(--space-lg);\n}\n\n.widget-card {\n  background: var(--color-card);\n  border-radius: 10px;\n  padding: var(--space-md);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n}\n\n.widget-label { font-size: 13px; color: #64748B; margin-bottom: var(--space-sm); }\n.widget-value { font-size: 24px; font-weight: bold; }\n\n.chart-section {\n  background: var(--color-card);\n  border-radius: 10px;\n  padding: var(--space-lg);\n  margin-bottom: var(--space-lg);\n}\n\n#alert-container { display: flex; flex-direction: column; gap: var(--space-sm); }\n\n.alert-banner {\n  padding: var(--space-md);\n  border-radius: 8px;\n  color: white;\n  font-weight: bold;\n}\n.alert-banner.critical { background: var(--color-danger); }\n.alert-banner.warning { background: var(--color-warning); }\n\n@media (max-width: 768px) {\n  body {\n    grid-template-columns: 1fr;\n    grid-template-areas:\n      \"topbar\"\n      \"content\";\n  }\n  .sidebar { display: none; }\n  .widgets { grid-template-columns: 1fr 1fr; }\n}"}
+      ],
+      note:"If the page still looks unstyled after saving, hard-refresh the browser (Ctrl or Cmd+Shift+R) since browsers sometimes cache an old CSS file.",
+      checkpoint:"The dashboard shows a dark top bar, a white sidebar with Dashboard highlighted in teal, and 4 evenly spaced white cards; shrinking the browser below about 768px hides the sidebar and shows 2 cards per row."
+    },
+    {
+      title:"JavaScript — Real-Time Data Simulation",
+      goal:"Make the widget numbers update automatically every few seconds with simulated live data.",
+      steps:[
+        "Open script.js in VS Code.",
+        "Copy in the full JavaScript code shown below.",
+        "Save the file and watch the browser; the widget values should change from placeholder dashes to real numbers and keep updating every 2 seconds.",
+        "Open the browser console (F12, then the Console tab) and confirm there are no red error messages.",
+        "Try changing the interval time from 2000 to 5000 and re-save to see the values update more slowly, confirming you understand how setInterval controls timing."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"script.js", content:"// ---- Simulated live sensor readings ----\n// In Week 4 this object will instead be filled by real data from the backend API.\nlet readings = {\n  energyKwh: 340,\n  temperature: 22.5,\n  occupancyCount: 48,\n  activeAlerts: 0\n};\n\n// Update the visible page with the current values in readings\nfunction updateWidgets() {\n  document.getElementById('energy-value').textContent = readings.energyKwh.toFixed(0) + ' kWh';\n  document.getElementById('temp-value').textContent = readings.temperature.toFixed(1) + 'C';\n  document.getElementById('occupancy-value').textContent = readings.occupancyCount + ' people';\n  document.getElementById('alerts-value').textContent = readings.activeAlerts;\n}\n\n// Randomly nudge each value up or down slightly, simulating live sensor noise\nfunction simulateNewReading() {\n  readings.energyKwh += (Math.random() - 0.5) * 10;\n  readings.temperature += (Math.random() - 0.5) * 0.8;\n  readings.occupancyCount += Math.round((Math.random() - 0.5) * 4);\n\n  // Keep values within realistic bounds\n  readings.energyKwh = Math.max(0, readings.energyKwh);\n  readings.occupancyCount = Math.max(0, readings.occupancyCount);\n\n  updateWidgets();\n}\n\n// Run once immediately so the page is not blank while waiting for the first interval tick\nupdateWidgets();\n\n// Then update every 2 seconds (2000 milliseconds)\nsetInterval(simulateNewReading, 2000);"}
+      ],
+      note:"setInterval keeps running in the background for as long as the page stays open. That is expected and fine for this simple project.",
+      checkpoint:"Within 2 to 4 seconds of loading the page, the Energy Usage, Temperature, and Occupancy numbers change slightly on their own, without you touching anything."
+    },
+    {
+      title:"Charts & Data Visualization",
+      goal:"Draw a live-updating line chart of energy usage using the HTML5 Canvas API.",
+      steps:[
+        "Open script.js and add the code shown below to the bottom of the file, below your Day 3 code. Do not delete the Day 3 code.",
+        "Save the file and check the browser; you should now see a moving line chart inside the Energy Trend box.",
+        "Watch it for 20 to 30 seconds; a new point should appear on the right while old points scroll off the left.",
+        "If nothing draws, open the console (F12) and look for an error mentioning energyChart or getContext, which usually means the canvas id does not match the one in index.html."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"script.js (append)", content:"// ---- Simple line chart on <canvas> for energy usage history ----\nconst canvas = document.getElementById('energyChart');\nconst ctx = canvas.getContext('2d');\nlet energyHistory = [];\nconst MAX_POINTS = 30;\n\nfunction drawChart() {\n  const w = canvas.width;\n  const h = canvas.height;\n  ctx.clearRect(0, 0, w, h);\n\n  // Draw background grid lines\n  ctx.strokeStyle = '#E2E8F0';\n  for (let i = 0; i <= 4; i++) {\n    const y = (h / 4) * i;\n    ctx.beginPath();\n    ctx.moveTo(0, y);\n    ctx.lineTo(w, y);\n    ctx.stroke();\n  }\n\n  if (energyHistory.length < 2) return;\n\n  const maxVal = Math.max(...energyHistory) + 20;\n  const minVal = Math.max(0, Math.min(...energyHistory) - 20);\n  const range = maxVal - minVal || 1;\n  const stepX = w / (MAX_POINTS - 1);\n\n  ctx.strokeStyle = '#0D9488'; // teal accent line\n  ctx.lineWidth = 2;\n  ctx.beginPath();\n  energyHistory.forEach((value, i) => {\n    const x = i * stepX;\n    const y = h - ((value - minVal) / range) * h;\n    if (i === 0) ctx.moveTo(x, y);\n    else ctx.lineTo(x, y);\n  });\n  ctx.stroke();\n}\n\nfunction recordEnergyPoint() {\n  energyHistory.push(readings.energyKwh);\n  if (energyHistory.length > MAX_POINTS) energyHistory.shift(); // remove oldest point\n  drawChart();\n}\n\n// Record a new chart point every 2 seconds, matching the sensor update rate\nsetInterval(recordEnergyPoint, 2000);"}
+      ],
+      note:"The chart auto-scales between the current min and max values on screen, so the line can look jumpy in scale for the first few seconds until enough history builds up. That is expected.",
+      checkpoint:"You see a smooth teal line inside the Energy Trend box that keeps drawing new points every 2 seconds, scrolling gradually from right to left."
+    },
+    {
+      title:"Alerts & Notifications System",
+      goal:"Automatically show a red or yellow alert banner when a sensor value crosses a threshold.",
+      steps:[
+        "Open script.js and add the code shown below to the bottom of the file.",
+        "Save the file and watch the page. Because temperature drifts randomly, you may need to wait a minute, or temporarily lower the threshold in the code to something easy to trigger, such as 22, to test faster.",
+        "Confirm an alert banner appears at the top of the content area and the Active Alerts widget number goes up.",
+        "Change the threshold back to a realistic number, such as 30, once you have confirmed it works.",
+        "Trigger the alert twice in a row by lowering the threshold temporarily, and confirm identical alerts do not pile up endlessly (the code below prevents exact duplicates from repeating back to back)."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"script.js (append)", content:"// ---- Threshold-based alert system ----\nconst alertContainer = document.getElementById('alert-container');\nlet lastAlertMessage = null; // used to avoid showing the exact same alert twice in a row\n\nfunction triggerAlert(level, message) {\n  if (message === lastAlertMessage) return; // avoid duplicate spam\n  lastAlertMessage = message;\n\n  const banner = document.createElement('div');\n  banner.className = 'alert-banner ' + level; // 'critical' or 'warning'\n  banner.textContent = (level === 'critical' ? 'CRITICAL: ' : 'WARNING: ') + message;\n  alertContainer.appendChild(banner);\n\n  readings.activeAlerts += 1;\n  updateWidgets();\n\n  // Auto-remove the banner after 8 seconds to keep the UI clean\n  setTimeout(() => {\n    banner.remove();\n    readings.activeAlerts = Math.max(0, readings.activeAlerts - 1);\n    updateWidgets();\n  }, 8000);\n}\n\nfunction checkThresholds() {\n  if (readings.temperature > 30) {\n    triggerAlert('critical', 'High temperature detected: ' + readings.temperature.toFixed(1) + 'C');\n  } else if (readings.temperature < 18) {\n    triggerAlert('warning', 'Low temperature detected: ' + readings.temperature.toFixed(1) + 'C');\n  } else {\n    lastAlertMessage = null; // reset so the same alert can fire again later if it returns\n  }\n}\n\n// Check thresholds every time we get a new simulated reading\nsetInterval(checkThresholds, 2000);"}
+      ],
+      note:"This code must come after the readings object declared on Day 3 in the same file, otherwise you will get an error saying readings is not defined.",
+      checkpoint:"When you temporarily lower the alert threshold and refresh, a red or yellow banner appears at the top of the content area within a couple of seconds, the Active Alerts count increases, and the banner disappears on its own after about 8 seconds."
+    }
+  ]
+},
+{
+  title:"Backend & Data Integration Layer",
+  days:[
+    {
+      title:"Backend & API Fundamentals",
+      goal:"Set up a working local backend server that responds to a simple API request.",
+      steps:[
+        "Install Node.js if you do not already have it, from nodejs.org (download the LTS version), then confirm it worked by opening a terminal and typing node -v, which should print a version number.",
+        "Create a new folder outside your bms-dashboard folder, named bms-backend.",
+        "Open a terminal inside that folder (in VS Code: Terminal > New Terminal) and run npm init -y, which creates a package.json file.",
+        "Run npm install express, which downloads the Express web framework into a node_modules folder.",
+        "Create a new file named server.js inside bms-backend.",
+        "Copy in the full code shown below.",
+        "In the terminal, run node server.js. You should see a message printed confirming the server is running.",
+        "Open your browser and go to http://localhost:3000/api/sensors; you should see raw JSON text with temperature, energyKwh, and occupancyCount values.",
+        "Keep this terminal window running in the background for the rest of Week 4, and press Ctrl+C to stop it when you are done for the day."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"server.js", content:"// server.js - a minimal backend API server for the BMS dashboard\nconst express = require('express');\nconst app = express();\nconst PORT = 3000;\n\napp.use(express.json()); // allows the server to read JSON request bodies\n\n// Temporary in-memory data (Day 2-3 will replace this with a real data model)\nlet currentReadings = {\n  temperature: 22.5,\n  energyKwh: 340,\n  occupancyCount: 48\n};\n\n// GET endpoint: returns the current sensor readings as JSON\napp.get('/api/sensors', (req, res) => {\n  res.json(currentReadings);\n});\n\n// A simple health-check endpoint, useful for confirming the server is alive\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', time: new Date().toISOString() });\n});\n\napp.listen(PORT, () => {\n  console.log('BMS backend running on http://localhost:' + PORT);\n});"}
+      ],
+      note:"If you see an error saying Cannot find module express, it means npm install express was not run inside the same folder as server.js. Check that your terminal is inside the bms-backend folder.",
+      checkpoint:"Visiting http://localhost:3000/api/sensors in your browser shows a JSON object with temperature, energyKwh, and occupancyCount, and http://localhost:3000/api/health shows a status of ok."
+    },
+    {
+      title:"Designing the Data Model & Database Schema",
+      goal:"Set up a real lightweight database (SQLite) to store sensor readings instead of temporary in-memory data.",
+      steps:[
+        "In the bms-backend folder terminal, run npm install better-sqlite3, a simple file-based SQL database library that needs no separate server.",
+        "Create a new file named db.js.",
+        "Copy in the full code shown below; it creates a database file called bms.db and a readings table the first time it runs.",
+        "In the terminal, run node db.js once to confirm it works. You should see a confirmation message printed and a new bms.db file appear in your folder."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"db.js", content:"// db.js - sets up a local SQLite database file for storing sensor readings\nconst Database = require('better-sqlite3');\nconst db = new Database('bms.db');\n\n// Create the readings table if it does not already exist\ndb.exec(\n  'CREATE TABLE IF NOT EXISTS readings (' +\n  'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +\n  'sensor_type TEXT NOT NULL, ' +\n  'value REAL NOT NULL, ' +\n  'timestamp TEXT NOT NULL' +\n  ')'\n);\n\nconsole.log('Database ready: bms.db');\n\n// Export the db connection so other files (like server.js) can use it\nmodule.exports = db;"}
+      ],
+      note:"better-sqlite3 compiles a small native module during installation. If npm install fails with a build error, make sure you installed the LTS version of Node.js from Day 1 and try again.",
+      checkpoint:"Running node db.js prints Database ready: bms.db with no red error text, and a new file named bms.db appears inside your bms-backend folder."
+    },
+    {
+      title:"Building a REST API to Serve Sensor Data",
+      goal:"Rebuild the API so it reads and writes real readings from the SQLite database.",
+      steps:[
+        "Open server.js and replace its entire contents with the full updated code shown below.",
+        "Save the file, stop the old server if it is running (Ctrl+C in the terminal), and restart it with node server.js.",
+        "Test the GET endpoint again in the browser at http://localhost:3000/api/sensors; it may show an empty list the first time since no readings are stored yet.",
+        "Test the POST endpoint using the free desktop app Postman: create a new POST request to http://localhost:3000/api/readings, set the Body type to raw JSON, and send a body containing a sensorType field set to temperature and a value field set to 23.1.",
+        "Refresh http://localhost:3000/api/sensors in the browser; you should now see the reading you just added appear in the list.",
+        "Try sending a request with the value field missing, and confirm the server responds with an error message instead of crashing."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"server.js", content:"// server.js - full REST API backed by a real SQLite database\nconst express = require('express');\nconst db = require('./db'); // our database connection from db.js\n\nconst app = express();\nconst PORT = 3000;\napp.use(express.json());\n\n// GET /api/sensors - returns the 50 most recent readings, newest first\napp.get('/api/sensors', (req, res) => {\n  const rows = db.prepare(\n    'SELECT * FROM readings ORDER BY id DESC LIMIT 50'\n  ).all();\n  res.json(rows);\n});\n\n// POST /api/readings - saves a new sensor reading\napp.post('/api/readings', (req, res) => {\n  const { sensorType, value } = req.body;\n\n  // Basic validation: reject the request if required fields are missing\n  if (!sensorType || value === undefined || value === null) {\n    return res.status(400).json({ error: 'sensorType and value are required' });\n  }\n\n  const timestamp = new Date().toISOString();\n  const stmt = db.prepare(\n    'INSERT INTO readings (sensor_type, value, timestamp) VALUES (?, ?, ?)'\n  );\n  const result = stmt.run(sensorType, value, timestamp);\n\n  res.status(201).json({ id: result.lastInsertRowid, sensorType, value, timestamp });\n});\n\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', time: new Date().toISOString() });\n});\n\napp.listen(PORT, () => {\n  console.log('BMS backend running on http://localhost:' + PORT);\n});"}
+      ],
+      note:"Every time you restart the server, your saved readings stay intact because they live in the bms.db file on disk, not in memory. That is the key difference from Day 1's temporary version.",
+      checkpoint:"Sending a POST request with a new temperature value returns a success response with an id, and that same reading immediately shows up when you GET /api/sensors afterward."
+    },
+    {
+      title:"Connecting the Dashboard to the Backend API",
+      goal:"Make the Week 3 dashboard display real data from your new backend instead of simulated numbers.",
+      steps:[
+        "Make sure your backend server from Day 3 is still running (node server.js in the bms-backend terminal).",
+        "Add some sample data first so the dashboard is not empty: send 3 or 4 POST requests with different sensorType values (temperature, energyKwh, occupancyCount) using Postman as you did on Day 3.",
+        "Open your bms-dashboard project's script.js file.",
+        "Add the code shown below to the very top of the file, and comment out the old readings object from Week 3 Day 3 so the two do not conflict.",
+        "Because browsers block a page on one local server from freely calling an API on a different port (a security rule called CORS), also run npm install cors in the bms-backend folder, then add two lines near the top of server.js: one to require cors, and one to tell the app to use it, right after the app is created.",
+        "Restart the backend server after this change.",
+        "Save both projects and refresh the dashboard in the browser; the widget numbers should now come from your real database instead of random simulation."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"script.js (add to the top)", content:"// ---- Fetch real sensor data from the backend API ----\nconst API_BASE = 'http://localhost:3000';\n\nlet readings = {\n  energyKwh: 0,\n  temperature: 0,\n  occupancyCount: 0,\n  activeAlerts: 0\n};\n\n// Pull the most recent reading of each type from the API response\nfunction extractLatest(rows, type) {\n  const match = rows.find(r => r.sensor_type === type);\n  return match ? match.value : null;\n}\n\nasync function fetchLatestReadings() {\n  try {\n    const res = await fetch(API_BASE + '/api/sensors');\n    const rows = await res.json();\n\n    const temp = extractLatest(rows, 'temperature');\n    const energy = extractLatest(rows, 'energyKwh');\n    const occupancy = extractLatest(rows, 'occupancyCount');\n\n    if (temp !== null) readings.temperature = temp;\n    if (energy !== null) readings.energyKwh = energy;\n    if (occupancy !== null) readings.occupancyCount = occupancy;\n\n    updateWidgets();      // from Week 3 Day 3\n    recordEnergyPoint();   // from Week 3 Day 4\n    checkThresholds();     // from Week 3 Day 5\n  } catch (err) {\n    console.error('Could not reach backend API:', err);\n  }\n}\n\n// Poll the backend every 3 seconds for new data\nfetchLatestReadings();\nsetInterval(fetchLatestReadings, 3000);"},
+        {lang:"JavaScript", filename:"server.js (add near the top)", content:"const cors = require('cors');\n// ... after creating the app:\napp.use(cors());"}
+      ],
+      note:"If the browser console shows a message blocked by CORS policy, it means the cors package was not installed and enabled on the backend. This is the single most common blocker on this day.",
+      checkpoint:"With both the backend server and Live Server running at the same time, refreshing the dashboard shows widget numbers that exactly match the latest values you sent to the backend, not random simulated ones."
+    },
+    {
+      title:"Data Storage, Logging & API Testing",
+      goal:"Add request logging and a few automated checks to make the backend more production-ready.",
+      steps:[
+        "Open server.js and add the logging middleware code shown below, right after the line that enables JSON parsing.",
+        "Save the file, restart the server, and refresh the dashboard a few times; watch the terminal window, and you should see a new line printed for every request the dashboard makes.",
+        "Create a new file named test-api.js in the bms-backend folder for a simple manual test script.",
+        "Copy in the full code shown below, then run it with node test-api.js while the server is running in another terminal window.",
+        "Confirm the terminal prints a message saying all checks passed. If any check fails, read the printed error to see which endpoint misbehaved, fix it in server.js, and re-run the test."
+      ],
+      code:[
+        {lang:"JavaScript", filename:"server.js (add after express.json())", content:"// ---- Request logging middleware ----\n// Runs for every incoming request before it reaches any route handler\napp.use((req, res, next) => {\n  const time = new Date().toISOString();\n  console.log('[' + time + '] ' + req.method + ' ' + req.url);\n  next(); // continue on to the actual route handler\n});"},
+        {lang:"JavaScript", filename:"test-api.js", content:"// test-api.js - a simple manual test script for the BMS backend API\n// Run this while server.js is running in another terminal: node test-api.js\n\nconst BASE = 'http://localhost:3000';\n\nasync function runTests() {\n  let failures = 0;\n\n  // Test 1: health check should return status ok\n  const health = await (await fetch(BASE + '/api/health')).json();\n  if (health.status !== 'ok') {\n    console.error('Health check failed:', health);\n    failures++;\n  }\n\n  // Test 2: posting a valid reading should return status 201\n  const postRes = await fetch(BASE + '/api/readings', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ sensorType: 'temperature', value: 24.2 })\n  });\n  if (postRes.status !== 201) {\n    console.error('Valid POST did not return 201, got:', postRes.status);\n    failures++;\n  }\n\n  // Test 3: posting an invalid reading (missing value) should return 400\n  const badRes = await fetch(BASE + '/api/readings', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ sensorType: 'temperature' })\n  });\n  if (badRes.status !== 400) {\n    console.error('Invalid POST did not return 400, got:', badRes.status);\n    failures++;\n  }\n\n  // Test 4: GET /api/sensors should return an array\n  const sensors = await (await fetch(BASE + '/api/sensors')).json();\n  if (!Array.isArray(sensors)) {\n    console.error('/api/sensors did not return an array');\n    failures++;\n  }\n\n  if (failures === 0) {\n    console.log('All checks passed');\n  } else {\n    console.log(failures + ' check(s) failed - see errors above');\n  }\n}\n\nrunTests();"}
+      ],
+      note:"fetch is built into modern Node.js (version 18 and above). If you get an error saying fetch is not defined, update Node.js to the latest LTS version from nodejs.org.",
+      checkpoint:"The terminal running server.js shows a live log line for every request, and running node test-api.js prints All checks passed."
+    }
+  ]
+},
+{
+  title:"AI Analytics & Predictive Maintenance",
+  days:[
+    {
+      title:"Python Data Processing Basics",
+      goal:"Set up Python and load a sample sensor dataset into a pandas DataFrame.",
+      steps:[
+        "Install Python if you do not already have it, from python.org/downloads. On Windows, check the box that says Add Python to PATH during installation.",
+        "Confirm it worked by opening a terminal and running python --version (or python3 --version on Mac).",
+        "Create a new folder named bms-analytics, separate from your other two project folders.",
+        "Install the needed libraries by running pip install pandas numpy matplotlib scikit-learn (use pip3 on Mac if pip does not work).",
+        "Create a file named generate_sample_data.py, copy in the code shown below, and run it with python generate_sample_data.py. This creates a realistic sensor_data.csv file with 500 rows so you have data to analyze without a real building.",
+        "Create a second file named explore_data.py, copy in its code shown below, and run it with python explore_data.py. It should print summary statistics and save a chart image."
+      ],
+      code:[
+        {lang:"Python", filename:"generate_sample_data.py", content:"# generate_sample_data.py - creates a realistic fake sensor dataset for practice\nimport pandas as pd\nimport numpy as np\n\nnp.random.seed(42)  # makes the random data reproducible every time you run this\n\nn_rows = 500\ntimestamps = pd.date_range(start='2026-01-01', periods=n_rows, freq='10min')\n\n# Simulate temperature that drifts slowly with some noise, plus a few spikes (anomalies)\ntemperature = 22 + np.sin(np.linspace(0, 20, n_rows)) * 2 + np.random.normal(0, 0.5, n_rows)\ntemperature[::97] += np.random.uniform(6, 10, size=len(temperature[::97]))  # inject occasional spikes\n\nenergy = 300 + np.random.normal(0, 20, n_rows) + np.sin(np.linspace(0, 10, n_rows)) * 30\n\ndf = pd.DataFrame({\n    'timestamp': timestamps,\n    'temperature': temperature.round(2),\n    'energy': energy.round(2)\n})\n\ndf.to_csv('sensor_data.csv', index=False)\nprint('Created sensor_data.csv with ' + str(len(df)) + ' rows')"},
+        {lang:"Python", filename:"explore_data.py", content:"# explore_data.py - loads and explores the sensor dataset\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv('sensor_data.csv')\n\nprint('First 5 rows:')\nprint(df.head())\n\nprint('\\nSummary statistics:')\nprint(df.describe())\n\nprint('\\nColumn data types:')\nprint(df.dtypes)\n\n# Save a simple plot of temperature over time so we can visually inspect it\nplt.figure(figsize=(10, 4))\nplt.plot(df['temperature'])\nplt.title('Temperature Over Time')\nplt.xlabel('Reading number')\nplt.ylabel('Temperature (C)')\nplt.tight_layout()\nplt.savefig('temperature_plot.png')\nprint('\\nSaved chart to temperature_plot.png')"}
+      ],
+      note:"If pip install fails with a permissions error, add --user to the end of the command.",
+      checkpoint:"You have a sensor_data.csv file with 500 rows, the terminal printed summary statistics for temperature and energy, and a new image file temperature_plot.png was created showing a wavy line with a few visible spikes."
+    },
+    {
+      title:"Data Cleaning & Feature Engineering",
+      goal:"Clean the dataset and add useful new features like a rolling average.",
+      steps:[
+        "Create a new file named clean_and_features.py in the bms-analytics folder.",
+        "Copy in the full code shown below and run it with python clean_and_features.py.",
+        "Check the printed output; it shows how many missing values existed and a preview of the new columns.",
+        "Open the newly created sensor_data_clean.csv file and confirm it has the extra columns rolling_avg_temp and is_outlier."
+      ],
+      code:[
+        {lang:"Python", filename:"clean_and_features.py", content:"# clean_and_features.py - cleans the dataset and engineers new features\nimport pandas as pd\n\ndf = pd.read_csv('sensor_data.csv')\n\n# --- Step 1: Handle missing values ---\nmissing_before = df.isna().sum().sum()\ndf = df.fillna(method='ffill')  # fill any gaps using the previous valid reading\nprint('Missing values found and filled: ' + str(missing_before))\n\n# --- Step 2: Feature engineering - rolling average smooths out short-term noise ---\ndf['rolling_avg_temp'] = df['temperature'].rolling(window=5, min_periods=1).mean().round(2)\n\n# --- Step 3: Simple outlier flag using a z-score-like rule ---\nmean_temp = df['temperature'].mean()\nstd_temp = df['temperature'].std()\ndf['z_score'] = ((df['temperature'] - mean_temp) / std_temp).round(2)\ndf['is_outlier'] = df['z_score'].abs() > 2  # flag readings more than 2 standard deviations away\n\n# --- Step 4: Train/test split (used again in Day 4) ---\nsplit_point = int(len(df) * 0.8)\ntrain_df = df.iloc[:split_point]\ntest_df = df.iloc[split_point:]\nprint('Training rows: ' + str(len(train_df)) + ', Testing rows: ' + str(len(test_df)))\n\n# Save the cleaned, feature-engineered dataset for later steps\ndf.to_csv('sensor_data_clean.csv', index=False)\nprint('\\nPreview of new columns:')\nprint(df[['temperature', 'rolling_avg_temp', 'z_score', 'is_outlier']].head(10))\nprint('\\nSaved cleaned dataset to sensor_data_clean.csv')"}
+      ],
+      note:"A z-score threshold of 2 flags roughly the most extreme 5 percent of readings as outliers. A stricter threshold, such as 3, flags fewer, more extreme outliers.",
+      checkpoint:"sensor_data_clean.csv exists with the new columns rolling_avg_temp, z_score, and is_outlier, and at least a few rows have is_outlier set to True, matching the spikes injected on Day 1."
+    },
+    {
+      title:"Simple ML Model — Anomaly Detection",
+      goal:"Train an Isolation Forest model to automatically detect unusual sensor readings.",
+      steps:[
+        "Create a new file named anomaly_detection.py.",
+        "Copy in the full code shown below and run it with python anomaly_detection.py.",
+        "Check the printed count of detected anomalies; it should roughly match the spikes visible in temperature_plot.png from Day 1.",
+        "Open the new anomaly_plot.png image and visually confirm the red dots line up with the visible spikes in the temperature line."
+      ],
+      code:[
+        {lang:"Python", filename:"anomaly_detection.py", content:"# anomaly_detection.py - uses Isolation Forest to detect unusual sensor readings\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.ensemble import IsolationForest\n\ndf = pd.read_csv('sensor_data_clean.csv')\n\n# Isolation Forest looks at temperature and energy together to spot unusual combinations\nfeatures = df[['temperature', 'energy']]\n\n# contamination=0.05 tells the model to expect roughly 5 percent of readings to be anomalies\nmodel = IsolationForest(contamination=0.05, random_state=42)\ndf['anomaly'] = model.fit_predict(features)\n# fit_predict returns -1 for anomalies and 1 for normal readings\ndf['is_anomaly'] = df['anomaly'] == -1\n\nanomaly_count = df['is_anomaly'].sum()\nprint('Detected ' + str(anomaly_count) + ' anomalies out of ' + str(len(df)) + ' readings')\nprint('\\nSample anomalies:')\nprint(df[df['is_anomaly']][['timestamp', 'temperature', 'energy']].head())\n\n# Plot temperature with anomalies highlighted in red\nplt.figure(figsize=(10, 4))\nplt.plot(df['temperature'], label='Temperature', color='#0D9488')\nplt.scatter(\n    df[df['is_anomaly']].index,\n    df[df['is_anomaly']]['temperature'],\n    color='red', label='Anomaly', zorder=5\n)\nplt.title('Temperature with Detected Anomalies')\nplt.xlabel('Reading number')\nplt.ylabel('Temperature (C)')\nplt.legend()\nplt.tight_layout()\nplt.savefig('anomaly_plot.png')\nprint('\\nSaved chart to anomaly_plot.png')"}
+      ],
+      note:"Isolation Forest results can vary slightly between runs unless random_state is fixed (already set to 42 above), which makes your results reproducible.",
+      checkpoint:"The terminal prints an anomaly count greater than 0, and anomaly_plot.png shows the teal temperature line with several red dots marking the same spikes visible in Day 1's plot."
+    },
+    {
+      title:"Predictive Maintenance Model",
+      goal:"Train a classification model that predicts whether equipment is at risk based on simulated sensor history.",
+      steps:[
+        "Create a new file named generate_equipment_data.py, copy in the code shown below, and run it with python generate_equipment_data.py. This creates equipment_data.csv with simulated runtime hours, vibration, temperature, and a failure_risk label.",
+        "Create a second file named predictive_maintenance.py, copy in its code shown below, and run it with python predictive_maintenance.py.",
+        "Read the printed feature importance ranking, which tells you which sensor readings most strongly predict risk."
+      ],
+      code:[
+        {lang:"Python", filename:"generate_equipment_data.py", content:"# generate_equipment_data.py - creates fake historical equipment data for training\nimport pandas as pd\nimport numpy as np\n\nnp.random.seed(1)\nn = 300\n\nruntime_hours = np.random.uniform(0, 5000, n)\nvibration = np.random.normal(0.5, 0.15, n) + (runtime_hours / 5000) * 0.4  # vibration worsens over time\ntemperature = np.random.normal(45, 5, n) + (runtime_hours / 5000) * 8      # temperature rises over time\n\n# Failure risk becomes more likely with higher runtime, vibration, and temperature\nrisk_score = (runtime_hours / 5000) + (vibration - 0.5) + (temperature - 45) / 10\nfailure_risk = (risk_score > np.percentile(risk_score, 70)).astype(int)  # top 30 percent marked at-risk (1)\n\ndf = pd.DataFrame({\n    'runtime_hours': runtime_hours.round(1),\n    'vibration': vibration.round(3),\n    'temperature': temperature.round(1),\n    'failure_risk': failure_risk\n})\ndf.to_csv('equipment_data.csv', index=False)\nprint('Created equipment_data.csv with ' + str(len(df)) + ' rows, ' + str(failure_risk.sum()) + ' marked at-risk')"},
+        {lang:"Python", filename:"predictive_maintenance.py", content:"# predictive_maintenance.py - trains a model to predict equipment failure risk\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv('equipment_data.csv')\n\nX = df[['runtime_hours', 'vibration', 'temperature']]  # input features\ny = df['failure_risk']                                   # what we want to predict (0 or 1)\n\n# Split into 80 percent training data, 20 percent testing data\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=42)\nmodel.fit(X_train, y_train)\n\n# Show which features matter most for predicting failure risk\nimportances = pd.Series(model.feature_importances_, index=X.columns).sort_values(ascending=False)\nprint('Feature importance ranking:')\nprint(importances)\n\n# Try predicting risk for one new hypothetical piece of equipment\nsample = pd.DataFrame([{'runtime_hours': 4200, 'vibration': 0.85, 'temperature': 52}])\nprediction = model.predict(sample)[0]\nprobability = model.predict_proba(sample)[0][1]\nlabel = 'AT RISK' if prediction == 1 else 'OK'\nprint('\\nSample equipment prediction: ' + label + ' (risk probability: ' + str(round(probability * 100)) + '%)')"}
+      ],
+      note:"n_estimators=100 means the Random Forest builds 100 individual decision trees and averages their votes. More trees is generally more stable but slower to train; 100 is a good default for a project this size.",
+      checkpoint:"The terminal prints a feature importance ranking for 3 features, plus a final prediction line saying either AT RISK or OK for the sample equipment along with a percentage."
+    },
+    {
+      title:"Model Evaluation & Visualization",
+      goal:"Properly evaluate the predictive maintenance model's accuracy and visualize the results.",
+      steps:[
+        "Create a new file named evaluate_model.py.",
+        "Copy in the full code shown below and run it with python evaluate_model.py.",
+        "Read the printed classification report, paying attention to the precision and recall numbers for the AT RISK class, since these tell you how reliable the at-risk predictions are.",
+        "Open the new confusion_matrix.png image and confirm it shows a 2 by 2 grid of numbers.",
+        "Write a short paragraph in a new text file named model_notes.txt summarizing how accurate the model is and one limitation, for example that it was trained on simulated rather than real building data."
+      ],
+      code:[
+        {lang:"Python", filename:"evaluate_model.py", content:"# evaluate_model.py - evaluates the predictive maintenance model and visualizes results\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report, confusion_matrix, ConfusionMatrixDisplay\n\ndf = pd.read_csv('equipment_data.csv')\nX = df[['runtime_hours', 'vibration', 'temperature']]\ny = df['failure_risk']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=42)\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\n\nprint('Classification report:')\nprint(classification_report(y_test, y_pred, target_names=['OK', 'AT RISK']))\n\n# Build and save a confusion matrix image: shows correct vs incorrect predictions\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=['OK', 'AT RISK'])\ndisp.plot(cmap='Blues')\nplt.title('Predictive Maintenance - Confusion Matrix')\nplt.tight_layout()\nplt.savefig('confusion_matrix.png')\nprint('\\nSaved chart to confusion_matrix.png')"}
+      ],
+      note:"A perfect model with 100 percent accuracy on simulated data is common but should not be expected once retrained later on real, messier building data. Lower real-world accuracy is normal.",
+      checkpoint:"The terminal prints a classification report with precision, recall, and f1-score numbers for both classes, confusion_matrix.png exists and opens correctly, and you have a saved model_notes.txt with your written summary."
+    }
+  ]
+},
+{
+  title:"Integration & Final Presentation",
+  days:[
+    {
+      title:"System Integration Planning",
+      goal:"Write a clear plan for how your 3 separate projects (dashboard, backend, analytics) will connect.",
+      steps:[
+        "Open a new document named BMS_Integration_Plan.",
+        "Write the final data flow in one sentence: the Python script analyzes the sensor data, detects anomalies, and these results get sent into the backend database as a new anomaly reading type, which the dashboard then fetches and displays like any other alert.",
+        "Create a small table listing exactly which field names are shared between systems, reusing your Week 1 Day 4 data dictionary as the source of truth, for example sensorType values of temperature, energyKwh, occupancyCount, and anomaly.",
+        "List 3 realistic integration risks, such as the backend server not running when the dashboard loads, a field name mismatch between the Python output and the API, or CORS blocking requests, and write one mitigation for each.",
+        "Write a simple day-by-day plan for the rest of Week 6: Day 2 connect systems, Day 3 test and fix bugs, Day 4 prepare slides, Day 5 present.",
+        "Save the document."
+      ],
+      code:null,
+      note:"Integration problems are almost always caused by small mismatches, such as a typo in a field name or a server that is not running, rather than big bugs. Check the simple things first.",
+      checkpoint:"You have one saved Integration Plan document containing the data flow sentence, the shared field name table, at least 3 risks with mitigations, and a day-by-day plan for the rest of the week."
+    },
+    {
+      title:"Connecting Dashboard, Backend API & Analytics Pipeline",
+      goal:"Feed your Python anomaly detection results into the backend so the dashboard can display them as real alerts.",
+      steps:[
+        "Make sure your bms-backend server from Week 4 is running.",
+        "In your bms-analytics folder, create a new file named send_anomalies_to_backend.py.",
+        "If needed, install the requests library by running pip install requests.",
+        "Copy in the full code shown below and run it with python send_anomalies_to_backend.py.",
+        "Refresh your dashboard in the browser; since your Week 4 Day 4 script already polls the backend for all readings, the new anomaly readings will show up the same way other readings do.",
+        "As an optional improvement, extend the dashboard's checkThresholds function to also look for rows where sensor_type equals anomaly and trigger a critical alert banner specifically for those.",
+        "Confirm the full chain end to end: run the Python script, check the backend terminal log for a new request, then refresh the dashboard and see the update."
+      ],
+      code:[
+        {lang:"Python", filename:"send_anomalies_to_backend.py", content:"# send_anomalies_to_backend.py - pushes detected anomalies into the backend API\nimport pandas as pd\nimport requests\nfrom sklearn.ensemble import IsolationForest\n\nAPI_URL = 'http://localhost:3000/api/readings'\n\ndf = pd.read_csv('sensor_data_clean.csv')\nfeatures = df[['temperature', 'energy']]\n\nmodel = IsolationForest(contamination=0.05, random_state=42)\ndf['is_anomaly'] = model.fit_predict(features) == -1\n\nanomalies = df[df['is_anomaly']]\nprint('Found ' + str(len(anomalies)) + ' anomalies - sending the most recent 5 to the backend...')\n\n# Only send a handful so we do not flood the dashboard with alerts during testing\nfor _, row in anomalies.tail(5).iterrows():\n    payload = {'sensorType': 'anomaly', 'value': row['temperature']}\n    response = requests.post(API_URL, json=payload)\n    if response.status_code == 201:\n        print('Sent anomaly (temp=' + str(row['temperature']) + ') - backend responded 201')\n    else:\n        print('Failed to send anomaly, status code: ' + str(response.status_code))"}
+      ],
+      note:"If you get a connection refused error, the backend server is not running. Go back to the bms-backend folder and run node server.js first, then re-run this script.",
+      checkpoint:"The Python script prints at least one successful send confirmation, and refreshing GET /api/sensors in the browser shows at least one row with sensor_type set to anomaly."
+    },
+    {
+      title:"Testing & Bug Fixing",
+      goal:"Systematically test the whole system end to end and fix anything broken.",
+      steps:[
+        "Create a simple checklist document named BMS_Test_Checklist with these test cases: backend starts without errors, GET /api/sensors returns valid data, POST with valid data succeeds, POST with missing fields is rejected, dashboard shows non-zero widget values within 5 seconds, dashboard shows an alert banner when a threshold is crossed, the Python anomaly script runs and successfully posts to the backend, and the dashboard is usable on a narrow mobile-width browser window.",
+        "Go through each item one by one, actually performing the test rather than assuming it works, and mark it complete or still broken with a one-line note.",
+        "For every broken item, use console.log in JavaScript or print in Python to narrow down where the problem is, fix it, and re-test.",
+        "Once every item passes, do one final full restart test: close all terminals and browser tabs, then start everything fresh in order (backend server, then the dashboard) and confirm it all works from a cold start.",
+        "Save your completed checklist with all items checked."
+      ],
+      code:null,
+      note:"Always test from a cold start, with everything closed and reopened, before considering a bug fixed. Sometimes something appears to work only because an old browser tab or terminal was still running in the background.",
+      checkpoint:"All items on your BMS_Test_Checklist are marked complete, and you have verified the whole system works starting from a completely fresh restart of every part."
+    },
+    {
+      title:"Final Presentation Preparation",
+      goal:"Build a clear, well-structured slide deck telling the story of your 6-week project.",
+      steps:[
+        "Open Google Slides or PowerPoint and create a new presentation named BMS_Final_Presentation.",
+        "Create these slides in order: Title, Problem Statement, Goals, Tech Stack, Architecture Diagram (using your Week 1 Day 3 image), Figma Designs (screenshots from Week 2), Live Dashboard Demo, Backend/API Overview (a screenshot of a JSON response), Analytics Results (your anomaly_plot.png and confusion_matrix.png from Week 5), Lessons Learned, and Thank You / Questions.",
+        "On the Lessons Learned slide, write 3 honest bullet points about what was hard and what you would do differently.",
+        "Keep text minimal on each slide, at most about 4 bullet points, so you talk instead of the audience reading a wall of text.",
+        "Record a short screen recording, about 30 seconds, showing your dashboard live-updating, using a free tool such as OBS Studio or your operating system's built-in screen recorder, and embed it in the Live Dashboard Demo slide.",
+        "Time yourself presenting once out loud, aiming for 5 to 8 minutes total, and trim content if you are running long.",
+        "Export the final slides as a PDF backup in case of technical issues on presentation day."
+      ],
+      code:null,
+      note:"Always have a backup screen recording of your dashboard working, in case live internet or the backend server has issues during the actual presentation. Never rely entirely on a live demo.",
+      checkpoint:"You have a complete slide deck of roughly 10 to 11 slides including a working embedded video or screenshot of your dashboard, exported as both an editable file and a PDF backup, and you have rehearsed it once within 5 to 8 minutes."
+    },
+    {
+      title:"Final Demo Day & Wrap-Up",
+      goal:"Deliver your final live demo and complete your program wrap-up report.",
+      steps:[
+        "At least 30 minutes before presenting, do a full fresh restart of all 3 systems (backend, dashboard, and a ready terminal for your Python scripts) to confirm everything still works.",
+        "Open your slide deck and your backup PDF/video in separate tabs, ready to switch to if needed.",
+        "Present following your rehearsed structure from Day 4; when you reach the live demo slide, switch to your actual running dashboard and show the widgets updating, an alert appearing (you can temporarily lower a threshold beforehand to guarantee this triggers on cue), and briefly show the backend terminal log scrolling with requests.",
+        "After presenting, open a blank document titled BMS_Coop_Final_Report and write one paragraph for each week (1 through 6) summarizing what you built and learned that week.",
+        "Add a Skills Gained section listing specific tools and skills: Figma, semantic HTML, responsive CSS, JavaScript DOM manipulation and Canvas, REST API design with Express, SQLite, Python with pandas and scikit-learn, Isolation Forest, Random Forest, data visualization, and end-to-end system integration and testing.",
+        "Ask your mentor or supervisor for feedback and add a short Feedback Received section with their key points.",
+        "Save and submit this final report alongside your slide deck, your Figma link, and your 3 project folders (bms-dashboard, bms-backend, bms-analytics) as your complete Co-op deliverable package."
+      ],
+      code:null,
+      note:"Keep a personal backup copy of all your project folders and documents somewhere safe, such as a personal Google Drive or a USB drive. Do not rely only on the co-op computer or account.",
+      checkpoint:"You have successfully delivered the live demo, and you hold a complete deliverable package: final report, slide deck, Figma link, and all 3 code project folders, backed up in at least one extra location."
+    }
+  ]
+}
+];
+
+/* =========================================================
+   RENDER LOGIC
+   ========================================================= */
+let activeWeek = 0;
+let openDays = {};
+
+function escapeHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Converts `inline code` markers in plain step text into styled <code> spans, safely escaping everything else
+function renderInline(text){
+  const parts = String(text).split('`');
+  let html = '';
+  parts.forEach((part, i)=>{
+    if(i % 2 === 1){
+      html += '<code>' + escapeHtml(part) + '</code>';
+    } else {
+      html += escapeHtml(part);
+    }
+  });
+  return html;
+}
+
+function globalDayId(weekIdx, dayIdx){ return weekIdx*5 + dayIdx + 1; }
+
+function renderWeekNav(){
+  const nav = document.getElementById('weekNav');
+  nav.innerHTML = '';
+  GUIDE.forEach((w, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'week-tab' + (activeWeek===idx ? ' active':'');
+    btn.innerHTML = '<span class="wt-num">Week ' + (idx+1) + '</span>' + shortTitle(w.title);
+    btn.onclick = ()=>{ activeWeek = idx; renderAll(); };
+    nav.appendChild(btn);
+  });
+}
+function shortTitle(t){
+  return t.length > 30 ? t.slice(0,28) + '...' : t;
+}
+
+function renderWeekPanel(){
+  const panel = document.getElementById('weekPanel');
+  const w = GUIDE[activeWeek];
+
+  let html = '';
+  html += '<div class="week-eyebrow">Week ' + (activeWeek+1) + ' of 6 &mdash; Implementation Guide</div>';
+  html += '<div class="week-title">' + escapeHtml(w.title) + '</div>';
+
+  html += '<div class="day-list">';
+  w.days.forEach((day, di)=>{
+    const gId = globalDayId(activeWeek, di);
+    const isOpen = !!openDays[gId];
+    html += renderDayItem(day, di, gId, isOpen);
+  });
+  html += '</div>';
+
+  panel.innerHTML = html;
+  attachDayHandlers();
+}
+
+function renderDayItem(day, di, gId, isOpen){
+  let html = '<div class="day-item ' + (isOpen ? 'open' : '') + '" data-day="' + gId + '">';
+  html += '  <button class="day-header" data-toggle="' + gId + '">';
+  html += '    <div class="day-header-left">';
+  html += '      <div class="day-badge">D' + (di+1) + '</div>';
+  html += '      <div><div class="day-title-text">' + escapeHtml(day.title) + '</div><div class="day-subtle">Day ' + gId + ' of 30</div></div>';
+  html += '    </div>';
+  html += '    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  html += '  </button>';
+  html += '  <div class="day-body" id="body-' + gId + '">';
+  html += '    <div class="day-body-inner">';
+  html += '      <div class="goal-line">' + escapeHtml(day.goal) + '</div>';
+  html += '      <div class="steps-title">Implementation Steps</div>';
+  html += '      <ol class="step-list">' + day.steps.map(s=>'<li>'+renderInline(s)+'</li>').join('') + '</ol>';
+
+  if(day.code){
+    day.code.forEach(block=>{
+      html += '<div class="code-group-title">Code &mdash; ' + escapeHtml(block.filename) + '</div>';
+      html += renderCodeBlock(block, gId);
+    });
+  }
+
+  html += '      <div class="note-box"><span class="box-icon">&#9888;</span><div><div class="note-title">Note</div><div class="box-text">' + escapeHtml(day.note) + '</div></div></div>';
+  html += '      <div class="checkpoint-box"><span class="box-icon">&#9989;</span><div><div class="checkpoint-title">Checkpoint</div><div class="box-text">' + escapeHtml(day.checkpoint) + '</div></div></div>';
+
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+  return html;
+}
+
+let codeBlockCounter = 0;
+function renderCodeBlock(block, gId){
+  codeBlockCounter++;
+  const uid = 'code-' + gId + '-' + codeBlockCounter;
+  let html = '<div class="code-block-wrap">';
+  html += '  <div class="code-block-head">';
+  html += '    <span class="code-filename">' + escapeHtml(block.lang) + '</span>';
+  html += '    <button class="copy-btn" data-copy-target="' + uid + '">Copy</button>';
+  html += '  </div>';
+  html += '  <pre class="code-block" id="' + uid + '"><code>' + escapeHtml(block.content) + '</code></pre>';
+  html += '</div>';
+  return html;
+}
+
+function attachDayHandlers(){
+  document.querySelectorAll('[data-toggle]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-toggle');
+      openDays[id] = !openDays[id];
+      const body = document.getElementById('body-' + id);
+      const item = document.querySelector('.day-item[data-day="' + id + '"]');
+      if(openDays[id]){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      } else {
+        item.classList.remove('open');
+        body.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-copy-target]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const targetId = btn.getAttribute('data-copy-target');
+      const codeEl = document.getElementById(targetId);
+      const text = codeEl.textContent;
+
+      function showCopied(){
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+      }
+
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(showCopied).catch(()=>{
+          fallbackCopy(text); showCopied();
+        });
+      } else {
+        fallbackCopy(text); showCopied();
+      }
+    });
+  });
+
+  Object.keys(openDays).forEach(id=>{
+    if(openDays[id]){
+      const body = document.getElementById('body-' + id);
+      if(body) body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+function renderAll(){
+  renderWeekNav();
+  renderWeekPanel();
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>
